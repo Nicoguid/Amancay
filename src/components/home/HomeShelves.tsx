@@ -35,7 +35,7 @@ const MATE_FILTERS: ShelfFilter[] = [
 
 const FRAGRANCE_FILTERS: ShelfFilter[] = [
   { id: 'todos', label: 'Todos', match: () => true },
-  { id: 'perfumes', label: 'Perfumes', match: (p) => p.category === 'perfumes' },
+  { id: 'perfumes', label: 'Fragancias', match: (p) => p.category === 'perfumes' },
   { id: 'desodorantes', label: 'Desodorantes', match: (p) => p.category === 'desodorantes' },
   { id: 'combos', label: 'Combos para regalar', match: (p) => p.category === 'combos' },
 ];
@@ -156,7 +156,7 @@ export function FragranceShelf() {
       id="perfumeria"
       eyebrow="Perfumería"
       title="Fragancias nacionales de toda la vida"
-      body="Perfumes y desodorantes de las marcas que ya conocés, con sus notas de salida, corazón y fondo para elegir sin oler."
+      body="Fragancias y desodorantes de las marcas que ya conocés, con sus notas de salida, corazón y fondo para elegir sin oler."
       categories={['perfumes', 'desodorantes', 'combos']}
       filters={FRAGRANCE_FILTERS}
       limit={9}

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
-import { PROMO, PROMO_UNTIL_LABEL, STORE, whatsappUrl } from '@/lib/storeConfig';
+import { PROMO, STORE, whatsappUrl } from '@/lib/storeConfig';
 import { usePromoActive } from '@/lib/usePromo';
 import { useTodayHours } from '@/lib/useStoreHours';
 
@@ -19,7 +19,7 @@ export function AnnouncementBar() {
         {promoActive ? (
           <p>
             <span className="font-semibold text-[var(--ink-gold)]">{PROMO.title}</span>
-            <span className="hidden md:inline"> hasta el {PROMO_UNTIL_LABEL}</span>
+            <span className="hidden md:inline"> · {PROMO.short}</span>
           </p>
         ) : (
           <p>

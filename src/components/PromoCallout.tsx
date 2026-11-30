@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { PROMO, PROMO_CFTEA, PROMO_UNTIL_LABEL } from '@/lib/storeConfig';
+import { PROMO, PROMO_CFTEA } from '@/lib/storeConfig';
 import { usePromoActive } from '@/lib/usePromo';
 
-/** Se muestra solo mientras la promo esté vigente (ver storeConfig.ts). */
+/** Promo de cuotas en el local (ver PROMO en storeConfig.ts). */
 export function PromoCallout() {
   const active = usePromoActive();
   if (!active) return null;
@@ -24,7 +24,7 @@ export function PromoCallout() {
               {PROMO.title}
             </h2>
             <p className="text-[var(--ink-muted)]">
-              {PROMO.detail} Vigente hasta el {PROMO_UNTIL_LABEL}. CFTEA {PROMO_CFTEA}.
+              {PROMO.detail} CFTEA {PROMO_CFTEA}.
             </p>
           </div>
         </div>

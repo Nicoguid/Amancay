@@ -21,7 +21,7 @@ for each row execute function public.set_updated_at();
 insert into public.categories (id, label, blurb, image, variant_noun, position) values
   ('mates', 'Mates', 'Imperiales, camioneros, torpedos y poritos de calabaza, y mates de caldén y algarrobo.', '/productos/mate-imperial-calabaza-cuero-virola-alpaca-cincelada.webp', 'opción', 1),
   ('bombillas', 'Bombillas', 'Pico de loro, chatas y de cuchara, en alpaca y acero inoxidable.', '/productos/bombilla-pico-de-loro-alpaca-cincelada.webp', 'opción', 2),
-  ('perfumes', 'Perfumes', 'Kevin, Bross London, CaroCuore, Valeria Mazza, Colbert, Ciel y Cannon.', '/productos/carocuore-cuore-perfume.webp', 'tamaño', 3),
+  ('perfumes', 'Fragancias', 'Kevin, Bross London, CaroCuore, Valeria Mazza, Colbert, Ciel y Cannon.', '/productos/carocuore-cuore-perfume.webp', 'tamaño', 3),
   ('desodorantes', 'Desodorantes', 'Los desodorantes en aerosol de cada línea, para acompañar tu perfume.', '/productos/kevin-dubai-desodorante.webp', 'tamaño', 4),
   ('combos', 'Combos', 'Perfume y desodorante de la misma línea, en caja. Resuelven un regalo.', '/productos/bross-london-gold-perfume-desodorante.webp', 'opción', 5);
 

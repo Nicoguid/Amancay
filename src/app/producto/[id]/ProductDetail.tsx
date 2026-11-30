@@ -14,7 +14,6 @@ import { Dialog } from '@/components/Dialog';
 import { usePromoActive } from '@/lib/usePromo';
 import {
   PROMO,
-  PROMO_UNTIL_LABEL,
   CORREO_PRICE_LABEL,
   MOTO_PRICE_LABEL,
   STORE,
@@ -335,7 +334,7 @@ function ProductView({ product, products }: { product: Product; products: Produc
                 <p className="flex flex-wrap items-center gap-x-2 text-[15px] text-[var(--ink-muted)]">
                   <CreditCard className="h-4 w-4 text-[var(--ink-gold)]" aria-hidden="true" />
                   <span>
-                    {PROMO.installments} cuotas de {formatPrice(price / PROMO.installments)} con Galicia · CFTEA {PROMO_CFTEA}
+                    {PROMO.installments} cuotas sin interés de {formatPrice(price / PROMO.installments)} en el local, {PROMO.days} · CFTEA {PROMO_CFTEA}
                   </span>
                   <button type="button" onClick={() => setIsFinancingOpen(true)} aria-haspopup="dialog" className="link-brass min-h-9">
                     Ver medios de pago
@@ -607,7 +606,7 @@ function ProductView({ product, products }: { product: Product; products: Produc
                 {PROMO.installments} cuotas de {formatPrice(price / PROMO.installments)}
               </p>
               <p className="text-sm text-[var(--ink-muted)]">
-                {PROMO.detail} Hasta el {PROMO_UNTIL_LABEL}. Precio contado {formatPrice(price)}. Costo financiero total efectivo anual
+                {PROMO.detail} Precio contado {formatPrice(price)}. Costo financiero total efectivo anual
                 (CFTEA): {PROMO_CFTEA}.
               </p>
             </li>

@@ -6,11 +6,11 @@ import type { PaymentMethod, ShippingMethod } from './types';
  */
 export const STORE = {
   name: 'Amancay',
-  // PLACEHOLDER: datos fiscales a completar por la clienta (Ley 24.240 y Disp. 954/2025 piden identificar al proveedor).
+  // Titular del comercio (Ley 24.240 y Disp. 954/2025 piden identificar al proveedor).
   legal: {
-    holder: '[Razón social o nombre del titular]',
-    cuit: '[CUIT]',
-    taxStatus: '[Condición frente al IVA]',
+    holder: 'Belloso Cecilia Mariel',
+    cuit: '27-32773020-2',
+    taxStatus: 'Responsable Inscripto',
   },
   shortName: 'Amancay',
   address: 'Av. Corrientes 3666',
@@ -22,8 +22,7 @@ export const STORE = {
   email: 'mostrador@amancay.com.ar',
   // Horario del local. Cada día puede tener uno o dos turnos (turno cortado).
   hours: [
-    { days: 'Lunes, martes, jueves y viernes', time: '9:00 a 13:00 y 15:30 a 19:00', dayCodes: ['Monday', 'Tuesday', 'Thursday', 'Friday'], shifts: [['09:00', '13:00'], ['15:30', '19:00']] },
-    { days: 'Miércoles', time: '9:00 a 13:00', dayCodes: ['Wednesday'], shifts: [['09:00', '13:00']] },
+    { days: 'Lunes a viernes', time: '9:00 a 13:00 y 15:30 a 19:00', dayCodes: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], shifts: [['09:00', '13:00'], ['15:30', '19:00']] },
     { days: 'Sábados', time: '9:00 a 14:00', dayCodes: ['Saturday'], shifts: [['09:00', '14:00']] },
     { days: 'Domingos', time: 'Cerrado', dayCodes: [], shifts: [] },
   ],
@@ -46,27 +45,25 @@ export const STORE = {
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
-/** Promo bancaria. Se muestra solo si `enabled` y la fecha de hoy está dentro del rango. */
+/**
+ * Promo fija de todas las semanas: 3 cuotas sin interés pagando en el local con tarjeta de
+ * crédito Visa o Mastercard de cualquier banco, los miércoles, viernes y sábados.
+ * Es solo en el mostrador (posnet): no aplica a Mercado Pago ni a la compra online.
+ * Para pausarla, `enabled: false`.
+ */
 export const PROMO = {
-  // PLACEHOLDER: promo a confirmar con la clienta.
   enabled: true,
-  title: '3 cuotas sin interés con Banco Galicia',
-  detail: 'Con tarjetas de crédito Visa y Mastercard de Banco Galicia.',
   installments: 3,
-  from: '2026-11-01',
-  until: '2026-11-30',
+  title: '3 cuotas sin interés en el local',
+  days: 'miércoles, viernes y sábados',
+  /** Versión corta para chips y barras. */
+  short: 'Mié, vie y sáb · Visa y Mastercard',
+  detail:
+    'Los miércoles, viernes y sábados, pagando en el local con tarjeta de crédito Visa o Mastercard de cualquier banco.',
 } as const;
 
-/** "30 de noviembre" */
-export const PROMO_UNTIL_LABEL = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long' }).format(
-  new Date(`${PROMO.until}T12:00:00`)
-);
-
-export function isPromoActive(now: Date = new Date()): boolean {
-  if (!PROMO.enabled) return false;
-  const pad = (n: number) => String(n).padStart(2, '0');
-  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-  return today >= PROMO.from && today <= PROMO.until;
+export function isPromoActive(): boolean {
+  return PROMO.enabled;
 }
 
 /**

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, Store, CreditCard, Tag } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { usePromoActive } from '@/lib/usePromo';
-import { PROMO, PROMO_UNTIL_LABEL, STORE, formatPrice, productPath } from '@/lib/storeConfig';
+import { PROMO, STORE, formatPrice, productPath } from '@/lib/storeConfig';
 
 /*
  * Héroe del inicio: el mate como protagonista, con paneles de vidrio esmerilado encima.
@@ -48,7 +48,7 @@ export function HeroMate() {
             className="enter mx-auto mt-6 max-w-[15ch] font-display text-[40px] leading-[1.04] tracking-[-0.03em] sm:text-[52px] lg:mx-0 lg:text-[62px]"
             style={{ '--i': 1, '--rise': '18px' } as CSSProperties}
           >
-            Perfumería, bazar y mates <span className="hero-highlight">de siempre</span>, en un mismo mostrador.
+            Perfumería, bazar y mates <span className="hero-highlight">de siempre</span>, todo en un mismo mostrador.
           </h1>
 
           <p
@@ -132,9 +132,9 @@ export function HeroMate() {
               {promo ? <CreditCard className="h-5 w-5" /> : <Tag className="h-5 w-5" />}
             </span>
             <span className="text-left">
-              <span className="block text-[14px] font-semibold">{promo ? PROMO.title.replace(' con Banco Galicia', '') : 'Precio y stock a la vista'}</span>
+              <span className="block text-[14px] font-semibold">{promo ? PROMO.title : 'Precio y stock a la vista'}</span>
               <span className="block text-[13px] text-[var(--ink-muted)]">
-                {promo ? `Banco Galicia, hasta el ${PROMO_UNTIL_LABEL}` : 'Mismo precio con cualquier medio de pago'}
+                {promo ? PROMO.short : 'Mismo precio con cualquier medio de pago'}
               </span>
             </span>
           </div>

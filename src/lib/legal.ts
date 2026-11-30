@@ -6,7 +6,7 @@ import { STORE } from './storeConfig';
  * BORRADOR: están escritos sobre la normativa argentina vigente a noviembre de 2026
  * (Ley 24.240 de Defensa del Consumidor, Código Civil y Comercial, Ley 25.326 de Protección
  * de Datos Personales, Disposición 954/2025 y Resolución 274/2021 de Comercio), pero no
- * reemplazan la revisión de un abogado. Todo lo que está entre corchetes lo completa la clienta.
+ * reemplazan la revisión de un abogado.
  *
  * Cada documento tiene una versión. Cuando se cambia un texto, se sube la versión: los
  * consentimientos guardados indican qué versión aceptó cada persona.
@@ -43,7 +43,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     slug: 'terminos',
     title: 'Términos y condiciones',
     description: 'Condiciones de compra en la tienda online de Perfumería Amancay: precios, pagos, envíos, retiro y derecho de arrepentimiento.',
-    version: '2026-11-07',
+    version: '2026-11-30',
     sections: [
       {
         heading: 'Quién vende',
@@ -56,7 +56,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         heading: 'Productos, precios y stock',
         paragraphs: [
           'Los precios están en pesos argentinos y son finales: incluyen los impuestos. El precio sin impuestos nacionales se informa aparte, en letra más chica, como pide la Resolución 4/2025 de la Secretaría de Industria y Comercio.',
-          'El precio es el mismo para todos los medios de pago. Las promociones bancarias indican su vigencia, la cantidad y el monto de las cuotas y el costo financiero total.',
+          'El precio es el mismo para todos los medios de pago. Los miércoles, viernes y sábados, pagando en el local con tarjeta de crédito Visa o Mastercard de cualquier banco, el precio se puede pagar en 3 cuotas sin interés (CFTEA 0,00 %). La promoción es solo en el local: no aplica a pagos con Mercado Pago ni a la compra online.',
           'El stock se actualiza a mano desde el local. Si al preparar tu pedido falta un producto, te avisamos antes de cobrar y elegís si lo cambiás por otro o te devolvemos el dinero.',
         ],
       },
@@ -115,7 +115,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     slug: 'privacidad',
     title: 'Política de privacidad',
     description: 'Qué datos personales pide Perfumería Amancay, para qué los usa, con quién los comparte y cómo ejercer tus derechos (Ley 25.326).',
-    version: '2026-11-16',
+    version: '2026-11-30',
     sections: [
       {
         heading: 'Responsable',
@@ -153,7 +153,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       {
         heading: 'Cuánto tiempo los guardamos',
         paragraphs: [
-          'Guardamos los datos del pedido mientras dure la relación comercial y el tiempo que exigen las normas fiscales y de defensa del consumidor. [Plazo a confirmar con el contador.] Después se borran.',
+          'Guardamos los datos del pedido mientras dure la relación comercial y el tiempo que exigen las normas fiscales, contables y de defensa del consumidor. Después se borran.',
         ],
       },
       {
@@ -167,7 +167,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       {
         heading: 'Seguridad',
         paragraphs: [
-          'El sitio se sirve por HTTPS. El acceso al panel del local está restringido al personal. [Completar cuando la tienda tenga servidor: dónde se alojan los datos y quién accede.]',
+          'El sitio se sirve por HTTPS. Los datos de los pedidos se guardan en una base de datos de Supabase alojada en São Paulo (Brasil) y el sitio corre en Vercel. Solo accede el personal del local, desde un panel con contraseña.',
         ],
       },
       {
@@ -182,7 +182,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     slug: 'cookies',
     title: 'Política de cookies',
     description: 'Qué guarda la tienda de Amancay en tu navegador, qué es necesario para que funcione y qué podés rechazar.',
-    version: '2026-11-16',
+    version: '2026-11-30',
     sections: [
       {
         heading: 'Qué guardamos en tu navegador',
@@ -220,14 +220,14 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     slug: 'cambios-y-devoluciones',
     title: 'Cambios, devoluciones y reembolsos',
     description: 'Cómo arrepentirte de una compra online en Amancay, cómo cambiar un producto y cuándo se devuelve el dinero.',
-    version: '2026-11-07',
+    version: '2026-11-30',
     sections: [
       {
         heading: 'Arrepentimiento: 10 días, sin explicar el motivo',
         paragraphs: [
           'Si compraste online, tenés 10 días corridos desde que recibiste el producto para revocar la compra (artículo 34 de la Ley 24.240). Usá el Botón de arrepentimiento: no hace falta registrarte. Te mandamos un código de trámite dentro de las 24 horas.',
           'Devolvés el producto en el local o te indicamos cómo enviarlo. Los gastos de devolución corren por cuenta del local.',
-          'Te devolvemos el total pagado, incluido el envío, por el mismo medio de pago, apenas recibimos el producto. [Plazo de acreditación a confirmar según medio de pago.]',
+          'Te devolvemos el total pagado, incluido el envío, por el mismo medio de pago, apenas recibimos el producto. El plazo de acreditación depende del medio de pago y de tu banco o tarjeta.',
         ],
       },
       {
@@ -239,7 +239,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       {
         heading: 'Cambios',
         paragraphs: [
-          '[Política de cambio a definir con la clienta, por ejemplo: cambios dentro de los 30 días con el ticket, producto sin uso y en su caja.] Los perfumes y desodorantes se cambian cerrados, con el precinto intacto.',
+          'Para cambiar un producto escribinos por WhatsApp o acercate al local con el comprobante de compra. Las fragancias y los desodorantes se cambian cerrados, con el precinto intacto.',
         ],
       },
       {
@@ -255,7 +255,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     slug: 'aviso-legal',
     title: 'Aviso legal',
     description: 'Datos del titular del sitio de Perfumería Amancay, propiedad intelectual y responsabilidad.',
-    version: '2026-11-07',
+    version: '2026-11-30',
     sections: [
       {
         heading: 'Titular del sitio',
@@ -271,7 +271,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         heading: 'Marcas e imágenes',
         paragraphs: [
           'Kevin, Bross London, CaroCuore, Valeria Mazza, Colbert, Cannon, Ciel y las demás marcas pertenecen a sus titulares y se mencionan solo para identificar los productos que vende el local.',
-          'Las fotos de producto son del local o de los fabricantes, usadas para mostrar la mercadería en venta. [Confirmar autorización de uso de las fotos de fabricante.]',
+          'Las fotos de producto muestran la mercadería en venta en el local.',
         ],
       },
       {
@@ -291,7 +291,8 @@ export function legalPath(slug: LegalSlug) {
 }
 
 /** ¿El texto todavía tiene datos entre corchetes para completar? */
+/** true si algún texto del documento tiene un dato pendiente entre corchetes, como "[CUIT]". */
 export function hasPlaceholders(doc: LegalDoc): boolean {
-  const text = JSON.stringify(doc);
-  return /\[[^\]]+\]/.test(text);
+  const texts = doc.sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []), ...(s.list ?? [])]);
+  return texts.some((text) => /\[[^\]]+\]/.test(text));
 }

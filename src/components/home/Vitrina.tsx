@@ -34,7 +34,7 @@ const SIDES: Record<
   perfumeria: {
     eyebrow: 'Perfumería',
     title: 'Fragancias y regalos resueltos',
-    body: 'Kevin, Bross London, CaroCuore, Valeria Mazza, Colbert, Ciel y Cannon. Perfumes, desodorantes y combos en caja.',
+    body: 'Kevin, Bross London, CaroCuore, Valeria Mazza, Colbert, Ciel y Cannon. Fragancias, desodorantes y combos en caja.',
     cta: 'Ver perfumería',
     href: '/catalogo?rubro=perfumes',
     categories: ['perfumes', 'desodorantes', 'combos'],

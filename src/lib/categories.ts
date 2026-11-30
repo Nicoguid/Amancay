@@ -36,7 +36,7 @@ export const DEFAULT_CATEGORIES: CategoryInfo[] = [
   },
   {
     id: 'perfumes',
-    label: 'Perfumes',
+    label: 'Fragancias',
     blurb: 'Kevin, Bross London, CaroCuore, Valeria Mazza, Colbert, Ciel y Cannon.',
     image: '/productos/carocuore-cuore-perfume.webp',
     variantNoun: 'tamaño',
