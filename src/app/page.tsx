@@ -1,6 +1,5 @@
 import { Store, Bike, Truck, Clock, MessageCircle, TrainFront, Gift, Map as MapIcon, Images, Plus } from 'lucide-react';
 import type { Metadata } from 'next';
-import { Vitrina } from '@/components/home/Vitrina';
 import { HeroMate } from '@/components/home/HeroMate';
 import { MatesShelf, FragranceShelf } from '@/components/home/HomeShelves';
 import { StoreMapSketch } from '@/components/home/StoreMapSketch';
@@ -74,7 +73,6 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(storeJsonLd()) }} />
 
       <HeroMate />
-      <Vitrina />
 
       {/* Cinta de beneficios */}
       <section aria-label="Por qué comprar en Amancay" className="border-b border-[var(--amancay-border)] bg-[var(--bg-subtle)]">

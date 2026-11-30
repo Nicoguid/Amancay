@@ -578,7 +578,7 @@ button:hover > .arrow-nudge {
   animation: fadeInUp 180ms var(--ease-out) both;
 }
 
-/* Contenido que cambia en el lugar (foto de la galería, panel de la vidriera, resultado de un filtro). */
+/* Contenido que cambia en el lugar (foto de la galería, resultado de un filtro). */
 @keyframes swapIn {
   from {
     opacity: 0.01;
@@ -593,7 +593,7 @@ button:hover > .arrow-nudge {
   animation: swapIn 260ms var(--ease-out) both;
 }
 
-/* Globo que nace desde su punto (vidriera). */
+/* Globo que nace desde su punto. */
 @keyframes popIn {
   from {
     opacity: 0;
@@ -606,22 +606,6 @@ button:hover > .arrow-nudge {
 }
 .pop-in {
   animation: popIn 180ms var(--ease-out) both;
-}
-
-/* Punto de la vidriera: un halo que late tres veces y se queda quieto. */
-@keyframes hotspotPing {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  100% {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-}
-.hotspot-ping {
-  animation: hotspotPing 1.8s var(--ease-out) 3;
-  animation-delay: calc(var(--i, 0) * 240ms + 900ms);
 }
 
 /* Barra de avance del pedido: se llena de izquierda a derecha. */
@@ -711,27 +695,6 @@ body:has(dialog[open]) {
   outline-offset: -7px;
 }
 
-/*
- * La vidriera del inicio: interior iluminado y estante de madera.
- * Las fotos tienen fondo blanco: el interior es blanco y una capa encima (multiply) lo tiñe todo
- * de crema, fotos incluidas. Así no se ve el recuadro de cada foto ni siquiera mientras entra animada.
- */
-.hero-sand {
-  background: linear-gradient(180deg, #fbf3e3 0%, var(--bg-sand) 100%);
-}
-.vitrina-glass {
-  background: #fff;
-}
-.vitrina-tint {
-  background: radial-gradient(120% 95% at 50% 0%, #fffdf6 0%, #f5eedd 55%, #e9dec7 100%);
-  mix-blend-mode: multiply;
-}
-.vitrina-shelf {
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 42px),
-    linear-gradient(180deg, #8a5a3a 0%, #6b4126 55%, #4d2d19 100%);
-  box-shadow: 0 6px 10px -4px rgba(29, 15, 9, 0.45);
-}
 /* Nombre heredado. */
 .counter-shelf {
   background:
@@ -821,7 +784,6 @@ body:has(dialog[open]) {
   }
   .count-bump,
   .save-pop,
-  .hotspot-ping,
   .fill-bar,
   .draw-check {
     animation: none !important;
@@ -871,7 +833,6 @@ body:has(dialog[open]) {
 
 /*
  * Fondo claro con luces doradas: el vidrio necesita algo detrás para que se note el desenfoque.
- * Termina en el mismo crema con el que arranca la vidriera de abajo, así no se ve el corte.
  */
 .hero-glass {
   background: linear-gradient(180deg, #fdf8ec 0%, #f8eedb 62%, #fbf3e3 100%);
@@ -992,27 +953,9 @@ body:has(dialog[open]) {
     animation: none;
   }
 }
-/* Las luces se apagan antes del borde inferior: así el héroe y la vidriera se funden sin corte. */
+/* Las luces se apagan antes del borde inferior: así el héroe se funde con la sección de abajo sin corte. */
 .hero-glows {
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
 }
 
-/*
- * Franja de texto de cada vidriera: un degradé arena suave que la separa de la foto blanca.
- * Mates va hacia el dorado y perfumería hacia un tono más rosado, los dos dentro de la paleta clara.
- * Contraste sobre el tono más oscuro: texto 7:1 o más, antetítulo dorado 4,8:1 (cumple AA).
- */
-.vitrina-info {
-  position: relative;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-.vitrina-info--mates {
-  background: linear-gradient(160deg, #fbf1dc 0%, #f3e1b9 100%);
-}
-.vitrina-info--perfumeria {
-  background: linear-gradient(160deg, #faf0e6 0%, #efdcc9 100%);
-}
-.vitrina-info .btn-gold {
-  box-shadow: 0 8px 18px -10px rgba(119, 90, 0, 0.55);
-}

@@ -11,7 +11,6 @@ import { PROMO, STORE, formatPrice, productPath } from '@/lib/storeConfig';
 /*
  * Héroe del inicio: el mate como protagonista, con paneles de vidrio esmerilado encima.
  * Paleta clara (pedido de la dueña): crema y arena con luces doradas; el vidrio es blanco translúcido.
- * Debajo sigue la vidriera de siempre (componente Vitrina).
  */
 
 /** El mate de la foto. Si cambia el catálogo, la tarjeta de precio se oculta sola. */
