@@ -67,8 +67,8 @@ export function CookieBanner() {
         Medición de visitas
       </h2>
       <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
-        El carrito se guarda en tu navegador para que funcione. Con tu permiso, también medimos visitas y compras de forma
-        anónima. Detalle en la{' '}
+        El carrito se guarda en tu navegador para que funcione. Si aceptás, más adelante podremos contar visitas de forma
+        anónima. Más info en la{' '}
         <Link href={legalPath('cookies')} className="link-brass">
           política de cookies
         </Link>

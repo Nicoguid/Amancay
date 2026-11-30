@@ -181,37 +181,44 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
   cookies: {
     slug: 'cookies',
     title: 'Política de cookies',
-    description: 'Qué guarda la tienda de Amancay en tu navegador, qué es necesario para que funcione y qué podés rechazar.',
+    description: 'Información que el sitio de Amancay almacena en el navegador del usuario y su finalidad.',
     version: '2026-11-30',
     sections: [
       {
-        heading: 'Qué guardamos en tu navegador',
+        heading: 'Almacenamiento local',
         paragraphs: [
-          'La tienda no usa cookies propias. Usa el almacenamiento local del navegador (localStorage), que funciona parecido, para estas cosas:',
+          'El sitio utiliza el almacenamiento local del navegador exclusivamente para su funcionamiento. Se almacena:',
         ],
         list: [
-          'Necesario: el carrito, los pedidos de la demo y el catálogo. Sin esto el carrito no funciona. No se puede desactivar desde el sitio, pero lo borrás cuando limpiás los datos del navegador.',
-          'Necesario: tu elección sobre la medición y el registro de cuándo aceptaste los términos y la política de privacidad.',
-          'Solo si lo usás: los productos que marcás como guardados, los datos de “Mi perfil” (si elegís guardarlos), la lista de tus pedidos hechos desde este navegador y, durante la visita, la forma de entrega que elegiste en el carrito. Los borrás desde “Guardados” y “Mi perfil”, o limpiando los datos del navegador.',
-          'Medición (solo si aceptás): estadísticas anónimas de visitas y compras para saber qué funciona en la tienda. Si la rechazás, no se carga ninguna herramienta de medición.',
+          'El carrito de compras.',
+          'Los productos guardados por el usuario.',
+          'Los datos de contacto y de entrega, solo si el usuario autoriza su guardado.',
+          'Los códigos de los pedidos realizados desde el navegador.',
+          'El método de entrega seleccionado, hasta el cierre de la pestaña.',
+          'El registro de los consentimientos otorgados.',
         ],
       },
       {
-        heading: 'Herramientas de terceros',
+        heading: 'Cookies',
         paragraphs: [
-          'Hoy no hay ninguna herramienta de medición activa. Si se agrega una (por ejemplo Google Analytics), se lista acá con su nombre y su política, y solo se carga si aceptaste la medición.',
-          'Los links a WhatsApp, Mercado Pago o Correo Argentino abren sus sitios, que tienen sus propias políticas.',
+          'El sitio utiliza una única cookie técnica, necesaria para la sesión del panel de administración. No se generan cookies durante la navegación ni la compra.',
         ],
       },
       {
-        heading: 'Cómo cambiar tu elección',
-        paragraphs: ['Desde "Preferencias de cookies", al pie de cualquier página, podés aceptar o rechazar la medición cuando quieras.'],
-      },
-      {
-        heading: '¿Hace falta pedir permiso?',
+        heading: 'Terceros y medición',
         paragraphs: [
-          'En Argentina no hay una ley específica de cookies; si una cookie permite identificar a una persona, rige la Ley 25.326 de datos personales. Por eso lo necesario funciona sin preguntar y la medición espera tu permiso.',
+          'El sitio no utiliza cookies publicitarias ni de seguimiento de terceros, ni herramientas de medición. De incorporarse, se informarán en esta política y solo se activarán con el consentimiento previo del usuario.',
         ],
+      },
+      {
+        heading: 'Gestión',
+        paragraphs: [
+          'El usuario puede eliminar la información almacenada desde la configuración de su navegador y modificar su consentimiento en cualquier momento desde “Preferencias de cookies”, al pie del sitio.',
+        ],
+      },
+      {
+        heading: 'Normativa aplicable',
+        paragraphs: ['El tratamiento de datos personales se rige por la Ley 25.326 y por la Política de privacidad del sitio.'],
       },
     ],
   },
