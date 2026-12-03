@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Download, Upload, Plus, Undo2, LogOut, MapPin, Store, ClipboardList, Boxes, TriangleAlert } from 'lucide-react';
 import { logout } from './actions';
 import { MetricsTab } from './MetricsTab';
-import { applyPercentage, matchesMassFilter, type MassFilter, type CsvProductRow } from '@/lib/productUtils';
+import { applyPercentage, lowStockLimit, matchesMassFilter, type MassFilter, type CsvProductRow } from '@/lib/productUtils';
 import { useAdmin } from './AdminDataContext';
 import type { PriceSnapshot } from './dataActions';
 import type { OrderStatus, Product } from '@/lib/types';
@@ -35,8 +35,6 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
   cancelado: 'Cancelado (vuelve el stock)',
 };
 
-/** Umbral de "stock bajo" por línea (variante o producto simple). */
-const LOW_STOCK = 5;
 
 // Hora de Buenos Aires aunque el dispositivo esté configurado en otro huso.
 const dateFormat = new Intl.DateTimeFormat('es-AR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Argentina/Buenos_Aires' });
@@ -48,30 +46,35 @@ const secondaryBtn = 'btn btn-quiet text-sm';
 
 const todayFormat = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Argentina/Buenos_Aires' });
 
-function lowStockLines(products: Product[]) {
-  const lines: { key: string; sku: string; name: string; stock: number }[] = [];
+/**
+ * Líneas con stock bajo (cada variante o el producto simple), según la alerta de cada producto.
+ * Con variantes, la alerta vale para cada una: "avisame con 2 o menos" de cada tamaño.
+ */
+function lowStockLines(products: Product[], alerts: Record<string, number>) {
+  const lines: { key: string; sku: string; name: string; stock: number; limit: number }[] = [];
   for (const p of products) {
     if (!p.active) continue;
+    const limit = lowStockLimit(alerts, p.id);
     if (p.variants?.length) {
       for (const v of p.variants) {
-        if (v.stock <= LOW_STOCK) lines.push({ key: `${p.id}-${v.id}`, sku: v.sku, name: `${p.name} — ${v.name}`, stock: v.stock });
+        if (v.stock <= limit) lines.push({ key: `${p.id}-${v.id}`, sku: v.sku, name: `${p.name} — ${v.name}`, stock: v.stock, limit });
       }
-    } else if (p.stock <= LOW_STOCK) {
-      lines.push({ key: p.id, sku: p.sku, name: p.name, stock: p.stock });
+    } else if (p.stock <= limit) {
+      lines.push({ key: p.id, sku: p.sku, name: p.name, stock: p.stock, limit });
     }
   }
   return lines.sort((a, b) => a.stock - b.stock);
 }
 
 export function AdminPanel() {
-  const { products, orders, isHydrated } = useAdmin();
+  const { products, orders, isHydrated, lowStockAlerts } = useAdmin();
   const [activeTab, setActiveTab] = useState<Tab>('prices');
   const pendingOrders = orders.filter((o) => o.status === 'pendiente' || o.status === 'en_preparacion').length;
   const readyOrders = orders.filter((o) => o.status === 'listo_para_retirar').length;
   const activeProducts = products.filter((p) => p.active);
   const activeCount = activeProducts.length;
   const materoCount = activeProducts.filter((p) => p.category === 'mates' || p.category === 'bombillas').length;
-  const lowStock = lowStockLines(products).length;
+  const lowStock = lowStockLines(products, lowStockAlerts).length;
   const today = useTodayHours();
 
   return (
@@ -157,7 +160,7 @@ export function AdminPanel() {
                 <dd className="mt-1">
                   <span className={`font-display text-[32px] leading-none tabular-nums ${lowStock > 0 ? 'text-[var(--amancay-wine)]' : ''}`}>{lowStock}</span>{' '}
                   <span className="text-sm text-[var(--ink-muted)]">{lowStock === 1 ? 'línea' : 'líneas'}</span>
-                  <span className="mt-1.5 block text-sm text-[var(--ink-muted)]">Con {LOW_STOCK} unidades o menos. El detalle está en Resumen.</span>
+                  <span className="mt-1.5 block text-sm text-[var(--ink-muted)]">Según la alerta de cada producto. El detalle está en Resumen.</span>
                 </dd>
               </div>
             </dl>
@@ -500,7 +503,7 @@ function PricesTab({ products }: { products: Product[] }) {
 // ---------------- Productos ----------------
 
 function ProductsTab({ products }: { products: Product[] }) {
-  const { toggleProductActive, categories, suppliers } = useAdmin();
+  const { toggleProductActive, categories, suppliers, lowStockAlerts } = useAdmin();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   // null = cerrado; { product: null } = nuevo; { product } = editar
@@ -559,7 +562,8 @@ function ProductsTab({ products }: { products: Product[] }) {
       <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {list.map((p) => {
           const lines = p.variants?.length ? p.variants : null;
-          const low = lines ? lines.some((v) => v.stock <= LOW_STOCK) : p.stock <= LOW_STOCK;
+          const limit = lowStockLimit(lowStockAlerts, p.id);
+          const low = lines ? lines.some((v) => v.stock <= limit) : p.stock <= limit;
           return (
             <li key={p.id} className={`card-rest flex gap-3 rounded-lg bg-white p-3 ${p.active ? '' : 'opacity-70'}`}>
               <button
@@ -813,6 +817,6 @@ function OrdersTable() {
 // ---------------- Resumen ----------------
 
 function MetricsTabWithStock() {
-  const { products } = useAdmin();
-  return <MetricsTab lowStock={lowStockLines(products)} lowStockThreshold={LOW_STOCK} />;
+  const { products, lowStockAlerts } = useAdmin();
+  return <MetricsTab lowStock={lowStockLines(products, lowStockAlerts)} />;
 }

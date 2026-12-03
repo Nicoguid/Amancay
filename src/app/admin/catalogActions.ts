@@ -109,6 +109,8 @@ export type ProductInput = {
   notes?: FragranceNotes;
   /** Proveedor: dato interno del panel, nunca se muestra en la tienda. */
   supplier?: string;
+  /** Alerta de stock bajo propia (unidades). null = la general del panel. Dato interno. */
+  lowStockAlert?: number | null;
 };
 
 /**
@@ -146,6 +148,8 @@ function validateProduct(input: ProductInput): string | null {
   if (input.notes && NOTE_FIELDS.some((f) => String(input.notes![f.key] ?? '').trim().length > NOTE_MAX_LENGTH)) {
     return `Cada nota puede tener hasta ${NOTE_MAX_LENGTH} caracteres.`;
   }
+  const alert = input.lowStockAlert;
+  if (alert != null && !(Number.isInteger(alert) && alert >= 0 && alert <= 10000)) return 'La alerta de stock va en unidades: un número entero, 0 o más.';
   const names = (input.variants ?? []).map((v) => text(v.name, 120).toLowerCase());
   if (new Set(names).size !== names.length) return 'Hay dos opciones con el mismo nombre.';
   return null;
@@ -181,6 +185,7 @@ export async function saveProductFullAction(id: string | null, input: ProductInp
       width_cm: input.widthCm ?? null,
       height_cm: input.heightCm ?? null,
       supplier: text(input.supplier, 80).replace(/\s+/g, ' ') || null,
+      low_stock_alert: input.lowStockAlert ?? null,
     };
 
     // Las notas solo se tocan en los rubros con pirámide olfativa.

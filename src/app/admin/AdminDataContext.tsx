@@ -45,6 +45,8 @@ type AdminData = {
   categories: CategoryInfo[];
   /** Proveedor de cada producto (id -> proveedor). Solo existe en el panel. */
   suppliers: Record<string, string>;
+  /** Alerta de stock bajo propia de cada producto (id -> cantidad). Los que no figuran usan la general. */
+  lowStockAlerts: Record<string, number>;
   /** Proveedores distintos, ordenados (para los desplegables). */
   supplierNames: string[];
   /** Se mantiene por compatibilidad con los componentes: los datos ya vienen del servidor. */
@@ -79,6 +81,7 @@ export function AdminDataProvider({
   withdrawals,
   categories,
   suppliers,
+  lowStockAlerts,
   children,
 }: {
   products: Product[];
@@ -86,6 +89,7 @@ export function AdminDataProvider({
   withdrawals: Withdrawal[];
   categories: CategoryInfo[];
   suppliers: Record<string, string>;
+  lowStockAlerts: Record<string, number>;
   children: React.ReactNode;
 }) {
   const router = useRouter();
@@ -125,6 +129,7 @@ export function AdminDataProvider({
       categories,
       suppliers,
       supplierNames,
+      lowStockAlerts,
       isHydrated: true,
       isRefreshing,
       saveProduct: run(saveProductAction),
@@ -152,7 +157,7 @@ export function AdminDataProvider({
       moveCategory: run(moveCategoryAction),
       deleteCategory: run(deleteCategoryAction),
     }),
-    [products, orders, withdrawals, categories, suppliers, supplierNames, isRefreshing, run]
+    [products, orders, withdrawals, categories, suppliers, supplierNames, lowStockAlerts, isRefreshing, run]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

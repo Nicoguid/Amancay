@@ -255,7 +255,7 @@ function SalesChart({ buckets, groupLabel }: { buckets: { label: string; sales: 
   );
 }
 
-export function MetricsTab({ lowStock, lowStockThreshold }: { lowStock: { key: string; name: string; sku: string; stock: number }[]; lowStockThreshold: number }) {
+export function MetricsTab({ lowStock }: { lowStock: { key: string; name: string; sku: string; stock: number; limit: number }[] }) {
   const { orders, products, isHydrated, categories: CATEGORIES } = useAdmin();
   const [period, setPeriod] = useState<PeriodId>('30d');
   const [group, setGroup] = useState<GroupId>('dia');
@@ -452,7 +452,7 @@ export function MetricsTab({ lowStock, lowStockThreshold }: { lowStock: { key: s
         <li className={card}>
           <p className="text-sm font-semibold text-[var(--ink-muted)]">Stock bajo</p>
           <p className="tabular mt-1 font-display text-4xl">{lowStock.length}</p>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">Variantes o productos con {lowStockThreshold} unidades o menos</p>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">Variantes o productos que llegaron a su alerta de stock</p>
         </li>
       </ul>
 
@@ -466,7 +466,9 @@ export function MetricsTab({ lowStock, lowStockThreshold }: { lowStock: { key: s
               <li key={l.key} className="flex items-center justify-between gap-4 py-2.5 text-sm">
                 <span>
                   {l.name}
-                  <span className="block text-xs text-[var(--ink-muted)]">{l.sku}</span>
+                  <span className="block text-xs text-[var(--ink-muted)]">
+                    {l.sku} · Avisar con {l.limit} o menos
+                  </span>
                 </span>
                 <span className="tabular font-semibold text-[var(--amancay-wine)]">{l.stock} u.</span>
               </li>

@@ -14,7 +14,7 @@ type ProductWithVariants = DbProduct & { product_variants: DbVariant[] };
 
 /**
  * Fila de la base -> el mismo `Product` que ya usa toda la tienda.
- * Se copian los campos uno por uno a propósito: `supplier` (proveedor) es interno y no tiene que llegar al navegador.
+ * Se copian los campos uno por uno a propósito: `supplier` (proveedor) y `low_stock_alert` son internos y no tiene que llegar al navegador.
  */
 export function toProduct(row: ProductWithVariants): Product {
   const variants: ProductVariant[] = [...(row.product_variants ?? [])]

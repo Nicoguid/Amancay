@@ -17,6 +17,14 @@ export interface CsvProductRow {
   stock?: number;
 }
 
+/** Alerta de stock bajo cuando el producto no tiene una propia: 5 unidades o menos. */
+export const DEFAULT_LOW_STOCK = 5;
+
+/** Cantidad con la que el panel avisa para un producto (la suya o la general). */
+export function lowStockLimit(alerts: Record<string, number>, productId: string): number {
+  return alerts[productId] ?? DEFAULT_LOW_STOCK;
+}
+
 export const roundTo50 = (value: number) => Math.round(value / 50) * 50;
 
 /** Las variantes valen precio base + modificador; el stock del producto es la suma de sus variantes. */

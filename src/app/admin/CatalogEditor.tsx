@@ -10,6 +10,7 @@ import { parseArNumber, parseArsPrice } from '@/lib/csv';
 import { PACKAGE_DEFAULTS } from '@/lib/storeConfig';
 import { useAdmin } from './AdminDataContext';
 import type { CategoryInput } from './catalogActions';
+import { DEFAULT_LOW_STOCK } from '@/lib/productUtils';
 import { NOTE_FIELDS, NOTE_MAX_LENGTH, isFragranceCategory, type FragranceNotes } from '@/lib/fragrance';
 
 /*
@@ -177,11 +178,13 @@ type Draft = {
   heightCm: string;
   notes: FragranceNotes;
   supplier: string;
+  /** Vacío = la alerta general (DEFAULT_LOW_STOCK). */
+  lowStockAlert: string;
 };
 
 const newKey = () => Math.random().toString(36).slice(2, 9);
 
-function toDraft(p: Product | null, defaultCategory: string, supplier = ''): Draft {
+function toDraft(p: Product | null, defaultCategory: string, supplier = '', lowStockAlert?: number): Draft {
   if (!p) {
     return {
       name: '', category: defaultCategory, brand: '', shortDescription: '', description: '', price: '', originalPrice: '', stock: '1',
@@ -190,6 +193,7 @@ function toDraft(p: Product | null, defaultCategory: string, supplier = ''): Dra
       weightG: '', lengthCm: '', widthCm: '', heightCm: '',
       notes: { top: '', heart: '', base: '' },
       supplier: '',
+      lowStockAlert: '',
     };
   }
   const specs = p.specifications ?? {};
@@ -217,11 +221,12 @@ function toDraft(p: Product | null, defaultCategory: string, supplier = ''): Dra
     heightCm: p.heightCm ? String(p.heightCm) : '',
     notes: { top: specs['Notas de salida'] ?? '', heart: specs['Notas de corazón'] ?? '', base: specs['Notas de fondo'] ?? '' },
     supplier,
+    lowStockAlert: lowStockAlert === undefined ? '' : String(lowStockAlert),
   };
 }
 
 export function ProductEditor({ product, open, onClose }: { product: Product | null; open: boolean; onClose: () => void }) {
-  const { categories, suppliers, supplierNames, saveProductFull, deleteProduct, discardImages } = useAdmin();
+  const { categories, suppliers, supplierNames, lowStockAlerts, saveProductFull, deleteProduct, discardImages } = useAdmin();
   // Fotos subidas en esta ficha: si se cancela, o se quitan antes de guardar, se borran del almacenamiento.
   const uploaded = useRef<string[]>([]);
   const close = () => {
@@ -230,7 +235,7 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
     onClose();
   };
   const ids = useId();
-  const [draft, setDraft] = useState<Draft>(() => toDraft(product, categories[0]?.id ?? '', product ? suppliers[product.id] : ''));
+  const [draft, setDraft] = useState<Draft>(() => toDraft(product, categories[0]?.id ?? '', product ? suppliers[product.id] : '', product ? lowStockAlerts[product.id] : undefined));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const noun = categories.find((c) => c.id === draft.category)?.variantNoun ?? 'opción';
@@ -258,6 +263,11 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
     const optInt = (v: string) => (v.trim() ? parseArNumber(v) ?? NaN : undefined);
     const pack = { weightG: optInt(draft.weightG), lengthCm: optInt(draft.lengthCm), widthCm: optInt(draft.widthCm), heightCm: optInt(draft.heightCm) };
     if (Object.values(pack).some((v) => v !== undefined && (!Number.isInteger(v) || v < 1))) return setError('El peso y las medidas van en números enteros.');
+    // Vacío = alerta general; cualquier otra cosa tiene que ser un número entero válido.
+    const lowStockAlert = draft.lowStockAlert.trim() ? parseArNumber(draft.lowStockAlert) ?? NaN : null;
+    if (lowStockAlert !== null && !(Number.isInteger(lowStockAlert) && lowStockAlert >= 0 && lowStockAlert <= 10000)) {
+      return setError('La alerta de stock va en unidades: un número entero, 0 o más.');
+    }
 
     setSaving(true);
     const res = await saveProductFull(product?.id ?? null, {
@@ -278,6 +288,7 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
       variants,
       notes: isFragranceCategory(draft.category) ? draft.notes : undefined,
       supplier: draft.supplier,
+      lowStockAlert,
     });
     setSaving(false);
     if (!res.ok) return setError(res.error);
@@ -415,6 +426,25 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
               {input('stock', 'Stock', { inputMode: 'numeric' }, 'Cuántas unidades hay.')}
             </div>
           )}
+          <div>
+            <label htmlFor={`${ids}-lowStockAlert`} className="mb-1 block text-sm font-semibold">
+              Avisarme cuando queden (unidades)
+            </label>
+            <p className="mb-1 text-xs text-[var(--ink-muted)]">
+              El panel lo marca como &quot;stock bajo&quot; con esta cantidad o menos
+              {draft.hasVariants ? `, en cada ${noun}` : ''}. Si lo dejás vacío, avisa con {DEFAULT_LOW_STOCK}. Solo lo ves vos.
+            </p>
+            <input
+              id={`${ids}-lowStockAlert`}
+              name="lowStockAlert"
+              autoComplete="off"
+              inputMode="numeric"
+              value={draft.lowStockAlert}
+              onChange={(e) => set('lowStockAlert', e.target.value)}
+              placeholder={String(DEFAULT_LOW_STOCK)}
+              className={`${field} max-w-[10rem]`}
+            />
+          </div>
           {input('originalPrice', 'Precio "antes" (opcional)', { inputMode: 'numeric' }, 'Si lo completás, se muestra tachado al lado del precio.')}
         </fieldset>
 

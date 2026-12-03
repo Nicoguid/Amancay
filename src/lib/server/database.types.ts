@@ -61,6 +61,8 @@ type ProductRow = {
   height_cm: number | null;
   /** Uso interno del panel: no se copia al catálogo de la tienda. */
   supplier: string | null;
+  /** Uso interno del panel: avisar con esta cantidad o menos (null = 5). */
+  low_stock_alert: number | null;
 };
 
 type VariantRow = {
