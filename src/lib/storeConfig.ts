@@ -16,10 +16,9 @@ export const STORE = {
   address: 'Av. Corrientes 3666',
   neighborhood: 'Almagro, CABA',
   transit: 'Subte B, estaciones Medrano y Carlos Gardel',
-  whatsappNumber: '5492364541928',
-  whatsappDisplay: '+54 9 2364 54-1928',
-  phoneHref: 'tel:+5492364541928',
-  email: 'mostrador@amancay.com.ar',
+  whatsappNumber: '5491173131294',
+  whatsappDisplay: '+54 9 11 7313-1294',
+  phoneHref: 'tel:+5491173131294',
   // Horario del local. Cada día puede tener uno o dos turnos (turno cortado).
   hours: [
     { days: 'Lunes a viernes', time: '9:00 a 13:00 y 15:30 a 19:00', dayCodes: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], shifts: [['09:00', '13:00'], ['15:30', '19:00']] },
@@ -46,27 +45,6 @@ export const STORE = {
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
 /**
- * Promo fija de todas las semanas: 3 cuotas sin interés pagando en el local con tarjeta de
- * crédito Visa o Mastercard de cualquier banco, los miércoles, viernes y sábados.
- * Es solo en el mostrador (posnet): no aplica a Mercado Pago ni a la compra online.
- * Para pausarla, `enabled: false`.
- */
-export const PROMO = {
-  enabled: true,
-  installments: 3,
-  title: '3 cuotas sin interés en el local',
-  days: 'miércoles, viernes y sábados',
-  /** Versión corta para chips y barras. */
-  short: 'Mié, vie y sáb · Visa y Mastercard',
-  detail:
-    'Los miércoles, viernes y sábados, pagando en el local con tarjeta de crédito Visa o Mastercard de cualquier banco.',
-} as const;
-
-export function isPromoActive(): boolean {
-  return PROMO.enabled;
-}
-
-/**
  * Res. 4/2025 (Secretaría de Industria y Comercio): junto al precio final se informa, en letra
  * más chica, el importe sin IVA ni otros impuestos nacionales indirectos, con la leyenda
  * "PRECIO SIN IMPUESTOS NACIONALES". PLACEHOLDER: la alícuota y si corresponde mostrarlo
@@ -80,9 +58,6 @@ export const TAX = {
 export function netPrice(finalPrice: number): number {
   return Math.round(finalPrice / (1 + TAX.vatRate));
 }
-
-/** Res. 4/2025, inc. d: en precios financiados va el precio contado, las cuotas y el CFTEA. */
-export const PROMO_CFTEA = '0,00 %';
 
 /*
  * Envíos:

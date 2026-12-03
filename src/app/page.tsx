@@ -4,7 +4,6 @@ import { HeroMate } from '@/components/home/HeroMate';
 import { MatesShelf, FragranceShelf } from '@/components/home/HomeShelves';
 import { StoreMapSketch } from '@/components/home/StoreMapSketch';
 import { BrandsTicker } from '@/components/MarqueeTicker';
-import { PromoCallout } from '@/components/PromoCallout';
 import { Reveal } from '@/components/Reveal';
 import { CORREO_PRICE_LABEL, MOTO_PRICE_LABEL, STORE, whatsappUrl } from '@/lib/storeConfig';
 import { serializeJsonLd, storeJsonLd } from '@/lib/structuredData';
@@ -157,8 +156,6 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
-
-      <PromoCallout />
 
       {/* El local */}
       <section id="el-local" aria-labelledby="local-title" className="bg-[var(--bg-subtle)] py-14 sm:py-20">

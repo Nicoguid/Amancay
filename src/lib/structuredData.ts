@@ -16,7 +16,6 @@ export function storeJsonLd() {
     url: SITE_URL,
     image: `${SITE_URL}/productos/mate-imperial-calabaza-cuero-virola-alpaca-cincelada.webp`,
     telephone: STORE.whatsappDisplay.replace(/\s/g, ''),
-    email: STORE.email,
     address: {
       '@type': 'PostalAddress',
       streetAddress: STORE.address,

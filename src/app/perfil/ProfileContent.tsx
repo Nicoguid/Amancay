@@ -6,9 +6,8 @@ import Link from 'next/link';
 import { ArrowLeft, Bike, Bookmark, Check, ChevronRight, CreditCard, MapPin, MessageCircle, Package, ShieldCheck, Store, Trash2, Truck, UserRound } from 'lucide-react';
 import { EMPTY_PROFILE, useStore, type CustomerProfile } from '@/context/StoreContext';
 import type { ShippingMethod } from '@/lib/types';
-import { PROMO, CORREO_PRICE_LABEL, MOTO_PRICE_LABEL, STORE, whatsappUrl } from '@/lib/storeConfig';
+import { CORREO_PRICE_LABEL, MOTO_PRICE_LABEL, STORE, whatsappUrl } from '@/lib/storeConfig';
 import { legalPath } from '@/lib/legal';
-import { usePromoActive } from '@/lib/usePromo';
 
 /*
  * Mi perfil (Figma: "Perfil de Usuario"), sin cuenta: los datos quedan solo en este navegador
@@ -42,7 +41,6 @@ export function ProfileContent() {
   // Tarjetas reversibles: Datos personales / Pagos y Entrega / Para envíos.
   const [showPagos, setShowPagos] = useState(false);
   const [showEnvios, setShowEnvios] = useState(false);
-  const promoActive = usePromoActive();
 
   // El formulario se completa una sola vez con lo guardado, cuando ya se leyó el navegador.
   const [loaded, setLoaded] = useState(false);
@@ -220,7 +218,7 @@ export function ProfileContent() {
                     <li className="rounded-btn bg-white/80 p-4 sm:col-span-2">
                       <p className="font-semibold">Mismo precio con cualquier medio de pago</p>
                       <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
-                        {promoActive ? `${PROMO.title}: ${PROMO.detail.charAt(0).toLowerCase()}${PROMO.detail.slice(1)}` : 'Sin recargos ni descuentos por medio de pago.'}
+                        Sin recargos ni descuentos por medio de pago.
                       </p>
                     </li>
                   </ul>

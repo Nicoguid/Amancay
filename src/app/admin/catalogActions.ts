@@ -7,6 +7,7 @@ import { MAX_PRICE } from '@/lib/csv';
 import { safeImageUrl, slugify } from '@/lib/storeConfig';
 import { CATALOG_TAG } from '@/lib/server/catalog';
 import { db } from '@/lib/server/supabase';
+import { NOTE_FIELDS, NOTE_MAX_LENGTH, isFragranceCategory, type FragranceNotes } from '@/lib/fragrance';
 import { fail, guard, ok, type ActionResult } from '@/lib/server/adminGuard';
 
 /*
@@ -104,7 +105,23 @@ export type ProductInput = {
   heightCm?: number;
   /** Tamaños u opciones. Vacío = producto simple (vale `price` y `stock`). */
   variants: { id?: string; name: string; price: number; stock: number }[];
+  /** Pirámide olfativa (solo fragancias, desodorantes y combos). Vacío = no se muestra esa nota. */
+  notes?: FragranceNotes;
 };
+
+/**
+ * Suma las notas a la ficha del producto sin tocar el resto de sus datos (marca, concentración…).
+ * Una nota vacía se borra, así la pirámide muestra solo lo cargado.
+ */
+function withNotes(current: Record<string, string>, notes: FragranceNotes): Record<string, string> {
+  const specs = { ...current };
+  for (const f of NOTE_FIELDS) {
+    const value = text(notes[f.key], NOTE_MAX_LENGTH);
+    if (value) specs[f.spec] = value;
+    else delete specs[f.spec];
+  }
+  return specs;
+}
 
 function validateProduct(input: ProductInput): string | null {
   if (text(input.name, 200).length < 3) return 'Escribí el nombre del producto.';
@@ -124,6 +141,9 @@ function validateProduct(input: ProductInput): string | null {
   const size = (v: unknown, max: number) => v === undefined || (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= max);
   if (!size(input.weightG, 25000)) return 'El peso va en gramos, entre 1 y 25000.';
   if (![input.lengthCm, input.widthCm, input.heightCm].every((v) => size(v, 150))) return 'Las medidas van en centímetros, entre 1 y 150.';
+  if (input.notes && NOTE_FIELDS.some((f) => String(input.notes![f.key] ?? '').trim().length > NOTE_MAX_LENGTH)) {
+    return `Cada nota puede tener hasta ${NOTE_MAX_LENGTH} caracteres.`;
+  }
   const names = (input.variants ?? []).map((v) => text(v.name, 120).toLowerCase());
   if (new Set(names).size !== names.length) return 'Hay dos opciones con el mismo nombre.';
   return null;
@@ -160,20 +180,29 @@ export async function saveProductFullAction(id: string | null, input: ProductInp
       height_cm: input.heightCm ?? null,
     };
 
+    // Las notas solo se tocan en los rubros con pirámide olfativa.
+    const notes = isFragranceCategory(category.id) ? input.notes : undefined;
+
     let productId = id;
     let previousImages: string[] = [];
     if (productId) {
-      const { data: current } = await db().from('products').select('id, images').eq('id', productId).maybeSingle();
+      const { data: current } = await db().from('products').select('id, images, specifications').eq('id', productId).maybeSingle();
       if (!current) return fail('El producto ya no existe.');
       previousImages = current.images;
-      const { error } = await db().from('products').update(row).eq('id', productId);
+      const specs = (current.specifications ?? {}) as Record<string, string>;
+      const { error } = await db()
+        .from('products')
+        .update(notes ? { ...row, specifications: withNotes(specs, notes) } : row)
+        .eq('id', productId);
       if (error) throw error;
     } else {
       productId = `prod-${shortId()}${shortId()}`;
       let slug = slugify(row.name) || productId;
       const { data: taken } = await db().from('products').select('id').eq('slug', slug).maybeSingle();
       if (taken) slug = `${slug}-${shortId()}`;
-      const { error } = await db().from('products').insert({ ...row, id: productId, slug, sku: `AMC-${shortId().toUpperCase()}` });
+      const { error } = await db()
+        .from('products')
+        .insert({ ...row, id: productId, slug, sku: `AMC-${shortId().toUpperCase()}`, specifications: notes ? withNotes({}, notes) : {} });
       if (error) throw error;
     }
 

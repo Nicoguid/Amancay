@@ -3,10 +3,9 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Store, CreditCard, Tag } from 'lucide-react';
+import { ArrowRight, Store, Tag } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
-import { usePromoActive } from '@/lib/usePromo';
-import { PROMO, STORE, formatPrice, productPath } from '@/lib/storeConfig';
+import { STORE, formatPrice, productPath } from '@/lib/storeConfig';
 
 /*
  * Héroe del inicio: el mate como protagonista, con paneles de vidrio esmerilado encima.
@@ -19,7 +18,6 @@ const HERO_IMAGE = '/hero/mate-imperial-recorte.webp';
 
 export function HeroMate() {
   const { products } = useStore();
-  const promo = usePromoActive();
   const mate = products.find((p) => p.id === HERO_PRODUCT_ID && p.active);
 
   return (
@@ -128,12 +126,12 @@ export function HeroMate() {
             style={{ '--d': '2.4s' } as CSSProperties}
           >
             <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-white/80 text-[var(--ink-gold)]">
-              {promo ? <CreditCard className="h-5 w-5" /> : <Tag className="h-5 w-5" />}
+              <Tag className="h-5 w-5" />
             </span>
             <span className="text-left">
-              <span className="block text-[14px] font-semibold">{promo ? PROMO.title : 'Precio y stock a la vista'}</span>
+              <span className="block text-[14px] font-semibold">Precio y stock a la vista</span>
               <span className="block text-[13px] text-[var(--ink-muted)]">
-                {promo ? PROMO.short : 'Mismo precio con cualquier medio de pago'}
+                Mismo precio con cualquier medio de pago
               </span>
             </span>
           </div>

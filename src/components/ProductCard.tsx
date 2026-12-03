@@ -9,6 +9,7 @@ import { TAX, formatPrice, netPrice, productPath, whatsappUrl, waText } from '@/
 import { ProductImage } from './ProductImage';
 import { SaveButton } from './SaveButton';
 import { categoryInfo } from '@/lib/categories';
+import { NOTE_FIELDS } from '@/lib/fragrance';
 
 /** Una sola etiqueta por tarjeta, por prioridad. */
 function badgeFor(product: Product, showHighlight: boolean): { label: string; className: string } | null {
@@ -26,11 +27,7 @@ function badgeFor(product: Product, showHighlight: boolean): { label: string; cl
 /** Notas de un perfume, tal como están en su ficha (no se inventan). */
 export function fragranceNotes(product: Product): { label: string; value: string }[] {
   const specs = product.specifications ?? {};
-  return [
-    { label: 'Salida', value: specs['Notas de salida'] },
-    { label: 'Corazón', value: specs['Notas de corazón'] },
-    { label: 'Fondo', value: specs['Notas de fondo'] },
-  ].filter((n): n is { label: string; value: string } => !!n.value);
+  return NOTE_FIELDS.map((f): { label: string; value: string | undefined } => ({ label: f.label, value: specs[f.spec] })).filter((n): n is { label: string; value: string } => !!n.value);
 }
 
 export function ProductCard({

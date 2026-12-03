@@ -10,6 +10,7 @@ import { parseArNumber, parseArsPrice } from '@/lib/csv';
 import { PACKAGE_DEFAULTS } from '@/lib/storeConfig';
 import { useAdmin } from './AdminDataContext';
 import type { CategoryInput } from './catalogActions';
+import { NOTE_FIELDS, NOTE_MAX_LENGTH, isFragranceCategory, type FragranceNotes } from '@/lib/fragrance';
 
 /*
  * Edición del catálogo pensada para la dueña: una sola ficha por producto, con fotos que se
@@ -174,6 +175,7 @@ type Draft = {
   lengthCm: string;
   widthCm: string;
   heightCm: string;
+  notes: FragranceNotes;
 };
 
 const newKey = () => Math.random().toString(36).slice(2, 9);
@@ -185,8 +187,10 @@ function toDraft(p: Product | null, defaultCategory: string): Draft {
       images: [], active: true, isFeatured: false, isBestSeller: false, isNew: true, hasVariants: false,
       variants: [{ key: newKey(), name: '', price: '', stock: '' }],
       weightG: '', lengthCm: '', widthCm: '', heightCm: '',
+      notes: { top: '', heart: '', base: '' },
     };
   }
+  const specs = p.specifications ?? {};
   return {
     name: p.name,
     category: p.category,
@@ -209,6 +213,7 @@ function toDraft(p: Product | null, defaultCategory: string): Draft {
     lengthCm: p.lengthCm ? String(p.lengthCm) : '',
     widthCm: p.widthCm ? String(p.widthCm) : '',
     heightCm: p.heightCm ? String(p.heightCm) : '',
+    notes: { top: specs['Notas de salida'] ?? '', heart: specs['Notas de corazón'] ?? '', base: specs['Notas de fondo'] ?? '' },
   };
 }
 
@@ -268,6 +273,7 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
       isNew: draft.isNew,
       ...pack,
       variants,
+      notes: isFragranceCategory(draft.category) ? draft.notes : undefined,
     });
     setSaving(false);
     if (!res.ok) return setError(res.error);
@@ -398,6 +404,34 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
             className={field}
           />
         </div>
+
+        {isFragranceCategory(draft.category) && (
+          <fieldset className="space-y-3 rounded-md border border-[var(--amancay-border)] p-4">
+            <legend className="px-1 text-sm font-semibold">Cómo huele (pirámide olfativa)</legend>
+            <p className="text-xs text-[var(--ink-muted)]">
+              Aparece en la ficha del producto. Si dejás una nota vacía, esa no se muestra; si dejás las tres vacías, la sección no aparece.
+            </p>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {NOTE_FIELDS.map((f) => (
+                <div key={f.key}>
+                  <label htmlFor={`${ids}-note-${f.key}`} className="mb-1 block text-sm font-semibold">
+                    {f.label}
+                  </label>
+                  <p className="mb-1 text-xs text-[var(--ink-muted)]">{f.hint}</p>
+                  <input
+                    id={`${ids}-note-${f.key}`}
+                    autoComplete="off"
+                    maxLength={NOTE_MAX_LENGTH}
+                    placeholder={f.placeholder}
+                    value={draft.notes[f.key]}
+                    onChange={(e) => set('notes', { ...draft.notes, [f.key]: e.target.value })}
+                    className={field}
+                  />
+                </div>
+              ))}
+            </div>
+          </fieldset>
+        )}
 
         <details className="rounded-md border border-[var(--amancay-border)] p-4">
           <summary className="cursor-pointer text-sm font-semibold">Peso y medidas para Correo Argentino (opcional)</summary>

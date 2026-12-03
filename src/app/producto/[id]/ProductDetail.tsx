@@ -11,9 +11,7 @@ import { ProductImage } from '@/components/ProductImage';
 import { SaveButton } from '@/components/SaveButton';
 import { Reveal } from '@/components/Reveal';
 import { Dialog } from '@/components/Dialog';
-import { usePromoActive } from '@/lib/usePromo';
 import {
-  PROMO,
   CORREO_PRICE_LABEL,
   MOTO_PRICE_LABEL,
   STORE,
@@ -22,11 +20,11 @@ import {
   postalZone,
   TAX,
   netPrice,
-  PROMO_CFTEA,
   whatsappUrl,
   waText,
 } from '@/lib/storeConfig';
 import { legalPath } from '@/lib/legal';
+import { NOTE_FIELDS, isFragranceCategory } from '@/lib/fragrance';
 import { getShippingQuote } from '@/app/checkout/shippingAction';
 
 export function ProductDetail({ id }: { id: string }) {
@@ -43,12 +41,11 @@ export function ProductDetail({ id }: { id: string }) {
 }
 
 /** Notas de la ficha que ya se muestran en la pirámide olfativa. */
-const NOTE_KEYS = ['Notas de salida', 'Notas de corazón', 'Notas de fondo'];
+const NOTE_KEYS: string[] = NOTE_FIELDS.map((f) => f.spec);
 
 function ProductView({ product, products }: { product: Product; products: Product[] }) {
   const rubro = useCategoryInfo(product.category);
   const { addToCart } = useStore();
-  const promoActive = usePromoActive();
 
   const variants = product.variants ?? [];
   const firstAvailable = variants.find((v) => v.stock > 0) ?? variants[0];
@@ -149,7 +146,7 @@ function ProductView({ product, products }: { product: Product; products: Produc
    * mates y bombillas -> ficha del producto.
    * Se dibuja dos veces (escritorio y celular), por eso los id llevan sufijo.
    */
-  const isFragrance = ['perfumes', 'desodorantes', 'combos'].includes(product.category);
+  const isFragrance = isFragranceCategory(product.category);
   const besidePhoto = (where: 'lg' | 'sm') => {
     if (isFragrance) {
       if (notes.length === 0) return null;
@@ -168,7 +165,7 @@ function ProductView({ product, products }: { product: Product; products: Produc
                 <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--ink-gold)]">{note.label}</p>
                 <p className="-mt-1 font-display text-xl leading-snug">{note.value}</p>
                 <p className="mt-auto border-t border-[var(--amancay-border)] pt-3 text-sm text-[var(--ink-muted)]">
-                  {i === 0 ? 'Lo que se siente al aplicarlo.' : i === 1 ? 'El carácter de la fragancia.' : 'Lo que queda al final del día.'}
+                  {NOTE_FIELDS.find((f) => f.label === note.label)?.hint}
                 </p>
               </li>
             ))}
@@ -330,17 +327,13 @@ function ProductView({ product, products }: { product: Product; products: Produc
                   Precio sin impuestos nacionales: <span className="tabular-nums">{formatPrice(netPrice(price))}</span>
                 </p>
               )}
-              {promoActive && (
-                <p className="flex flex-wrap items-center gap-x-2 text-[15px] text-[var(--ink-muted)]">
-                  <CreditCard className="h-4 w-4 text-[var(--ink-gold)]" aria-hidden="true" />
-                  <span>
-                    {PROMO.installments} cuotas sin interés de {formatPrice(price / PROMO.installments)} en el local, {PROMO.days} · CFTEA {PROMO_CFTEA}
-                  </span>
-                  <button type="button" onClick={() => setIsFinancingOpen(true)} aria-haspopup="dialog" className="link-brass min-h-9">
-                    Ver medios de pago
-                  </button>
-                </p>
-              )}
+              <p className="flex flex-wrap items-center gap-x-2 text-[15px] text-[var(--ink-muted)]">
+                <CreditCard className="h-4 w-4 text-[var(--ink-gold)]" aria-hidden="true" />
+                <span>Mismo precio con cualquier medio de pago</span>
+                <button type="button" onClick={() => setIsFinancingOpen(true)} aria-haspopup="dialog" className="link-brass min-h-9">
+                  Ver medios de pago
+                </button>
+              </p>
             </div>
 
             <p className="mt-5 leading-relaxed text-[var(--ink-muted)]">{product.description}</p>
@@ -599,18 +592,6 @@ function ProductView({ product, products }: { product: Product; products: Produc
 
       <Dialog open={isFinancingOpen} onClose={() => setIsFinancingOpen(false)} title="Medios de pago">
         <ul className="space-y-3">
-          {promoActive && (
-            <li className="rounded-btn bg-[var(--bg-subtle)] p-4">
-              <p className="font-semibold">{PROMO.title}</p>
-              <p className="font-semibold tabular-nums text-[var(--brand-olive)]">
-                {PROMO.installments} cuotas de {formatPrice(price / PROMO.installments)}
-              </p>
-              <p className="text-sm text-[var(--ink-muted)]">
-                {PROMO.detail} Precio contado {formatPrice(price)}. Costo financiero total efectivo anual
-                (CFTEA): {PROMO_CFTEA}.
-              </p>
-            </li>
-          )}
           <li className="rounded-btn bg-[var(--bg-subtle)] p-4">
             <p className="font-semibold">Transferencia</p>
             <p className="text-sm text-[var(--ink-muted)]">Al confirmar el pedido te mostramos el alias y el CBU.</p>

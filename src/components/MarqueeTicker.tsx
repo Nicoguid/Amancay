@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
-import { PROMO, STORE, whatsappUrl } from '@/lib/storeConfig';
-import { usePromoActive } from '@/lib/usePromo';
+import { STORE, whatsappUrl } from '@/lib/storeConfig';
 import { useTodayHours } from '@/lib/useStoreHours';
 
 /**
@@ -11,22 +10,14 @@ import { useTodayHours } from '@/lib/useStoreHours';
  * que la Disposición 954/2025 pide "a simple vista, en lugar destacado y en el primer acceso".
  */
 export function AnnouncementBar() {
-  const promoActive = usePromoActive();
   const today = useTodayHours();
   return (
     <aside aria-label="Aviso" className="border-b border-[var(--amancay-border)] bg-[var(--bg-sand)] text-[13px] font-medium text-[var(--ink-secondary)]">
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-6 px-4 pt-2 sm:px-8 sm:pt-0 lg:px-12">
-        {promoActive ? (
-          <p>
-            <span className="font-semibold text-[var(--ink-gold)]">{PROMO.title}</span>
-            <span className="hidden md:inline"> · {PROMO.short}</span>
-          </p>
-        ) : (
-          <p>
-            <span className="font-semibold text-[var(--ink-gold)]">Retiro sin costo</span>
-            <span className="hidden sm:inline"> en {STORE.address}</span>
-          </p>
-        )}
+        <p>
+          <span className="font-semibold text-[var(--ink-gold)]">Retiro sin costo</span>
+          <span className="hidden sm:inline"> en {STORE.address}</span>
+        </p>
         <div className="flex items-center gap-x-5">
           {today && (
             <p className="hidden items-center gap-2 lg:flex">

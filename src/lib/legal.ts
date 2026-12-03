@@ -36,14 +36,14 @@ export const AAIP_AUTHORITY_NOTICE =
   'La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.';
 
 const who = `${STORE.legal.holder}, CUIT ${STORE.legal.cuit}, con domicilio en ${STORE.address}, ${STORE.neighborhood}`;
-const contact = `${STORE.email} o por WhatsApp al ${STORE.whatsappDisplay}`;
+const contact = `por WhatsApp al ${STORE.whatsappDisplay}`;
 
 export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
   terminos: {
     slug: 'terminos',
     title: 'Términos y condiciones',
     description: 'Condiciones de compra en la tienda online de Perfumería Amancay: precios, pagos, envíos, retiro y derecho de arrepentimiento.',
-    version: '2026-11-30',
+    version: '2026-12-03',
     sections: [
       {
         heading: 'Quién vende',
@@ -56,7 +56,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         heading: 'Productos, precios y stock',
         paragraphs: [
           'Los precios están en pesos argentinos y son finales: incluyen los impuestos. El precio sin impuestos nacionales se informa aparte, en letra más chica, como pide la Resolución 4/2025 de la Secretaría de Industria y Comercio.',
-          'El precio es el mismo para todos los medios de pago. Los miércoles, viernes y sábados, pagando en el local con tarjeta de crédito Visa o Mastercard de cualquier banco, el precio se puede pagar en 3 cuotas sin interés (CFTEA 0,00 %). La promoción es solo en el local: no aplica a pagos con Mercado Pago ni a la compra online.',
+          'El precio es el mismo para todos los medios de pago.',
           'El stock se actualiza a mano desde el local. Si al preparar tu pedido falta un producto, te avisamos antes de cobrar y elegís si lo cambiás por otro o te devolvemos el dinero.',
         ],
       },
@@ -100,7 +100,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       {
         heading: 'Reclamos, ley aplicable y jurisdicción',
         paragraphs: [
-          `Para cualquier reclamo escribinos a ${contact}. También podés reclamar ante Defensa de las y los Consumidores (links al pie de esta página).`,
+          `Para cualquier reclamo escribinos ${contact}. También podés reclamar ante Defensa de las y los Consumidores (links al pie de esta página).`,
           'Se aplica la ley argentina. Como consumidor, podés iniciar acciones ante los tribunales de tu domicilio.',
         ],
       },
@@ -115,7 +115,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     slug: 'privacidad',
     title: 'Política de privacidad',
     description: 'Qué datos personales pide Perfumería Amancay, para qué los usa, con quién los comparte y cómo ejercer tus derechos (Ley 25.326).',
-    version: '2026-11-30',
+    version: '2026-12-03',
     sections: [
       {
         heading: 'Responsable',
@@ -262,7 +262,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     slug: 'aviso-legal',
     title: 'Aviso legal',
     description: 'Datos del titular del sitio de Perfumería Amancay, propiedad intelectual y responsabilidad.',
-    version: '2026-11-30',
+    version: '2026-12-03',
     sections: [
       {
         heading: 'Titular del sitio',

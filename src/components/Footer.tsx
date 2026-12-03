@@ -2,7 +2,7 @@
 
 import { useCategories } from '@/context/StoreContext';
 import Link from 'next/link';
-import { MapPin, Clock, MessageCircle, Mail, TrainFront, Map as MapIcon } from 'lucide-react';
+import { MapPin, Clock, MessageCircle, TrainFront, Map as MapIcon } from 'lucide-react';
 import { BrandSeal } from './BrandMark';
 import { STORE, whatsappUrl } from '@/lib/storeConfig';
 import { CABA_CONSUMIDOR_URL, LEGAL_DOCS, LEGAL_ORDER, VUF_URL, legalPath } from '@/lib/legal';
@@ -96,10 +96,6 @@ export function Footer() {
                 Escribir al local
               </a>
             </div>
-            <a href={`mailto:${STORE.email}`} className={`${footerLink} gap-2`}>
-              <Mail className="h-4 w-4 shrink-0 text-[var(--ink-gold)]" aria-hidden="true" />
-              {STORE.email}
-            </a>
           </div>
         </div>
 
