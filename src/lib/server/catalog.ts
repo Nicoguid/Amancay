@@ -12,7 +12,10 @@ export const CATALOG_TAG = 'catalog';
 
 type ProductWithVariants = DbProduct & { product_variants: DbVariant[] };
 
-/** Fila de la base -> el mismo `Product` que ya usa toda la tienda. */
+/**
+ * Fila de la base -> el mismo `Product` que ya usa toda la tienda.
+ * Se copian los campos uno por uno a propósito: `supplier` (proveedor) es interno y no tiene que llegar al navegador.
+ */
 export function toProduct(row: ProductWithVariants): Product {
   const variants: ProductVariant[] = [...(row.product_variants ?? [])]
     .sort((a, b) => a.position - b.position)

@@ -212,7 +212,7 @@ export function AdminPanel() {
 // ---------------- Precios ----------------
 
 function PricesTab({ products }: { products: Product[] }) {
-  const { applyMassPercentageIncrease, restorePrices, importProductsFromCsvData, categories: CATEGORIES } = useAdmin();
+  const { applyMassPercentageIncrease, restorePrices, importProductsFromCsvData, categories: CATEGORIES, suppliers, supplierNames } = useAdmin();
   const [busy, setBusy] = useState(false);
   const [filterType, setFilterType] = useState<MassFilter>('category');
   const [filterValue, setFilterValue] = useState<string>('mates');
@@ -225,8 +225,8 @@ function PricesTab({ products }: { products: Product[] }) {
   const pct = parseArNumber(percentage);
   const validPct = pct !== null && pct !== 0 && pct > -90 && pct < 500;
   const preview = useMemo(
-    () => products.filter((p) => matchesMassFilter(p, filterType, filterValue)),
-    [products, filterType, filterValue]
+    () => products.filter((p) => matchesMassFilter(p, filterType, filterValue, suppliers)),
+    [products, filterType, filterValue, suppliers]
   );
 
   const apply = async () => {
@@ -335,7 +335,7 @@ function PricesTab({ products }: { products: Product[] }) {
       <section aria-labelledby="ajuste-title" className={`${card} space-y-5`}>
         <div>
           <h2 id="ajuste-title" className="font-display text-2xl">
-            Aumento por rubro o marca
+            Aumento por rubro, marca o proveedor
           </h2>
           <p className="text-[var(--ink-muted)]">Cuando el proveedor manda lista nueva. Los precios se redondean a $50.</p>
         </div>
@@ -353,21 +353,28 @@ function PricesTab({ products }: { products: Product[] }) {
                 setFilterType(value);
                 if (value === 'category') setFilterValue('mates');
                 if (value === 'brand') setFilterValue(brands[0] ?? '');
+                if (value === 'supplier') setFilterValue(supplierNames[0] ?? '');
               }}
               className={field}
             >
               <option value="category">Un rubro</option>
               <option value="brand">Una marca</option>
+              <option value="supplier" disabled={supplierNames.length === 0}>
+                {supplierNames.length ? 'Un proveedor' : 'Un proveedor (cargalo primero en cada producto)'}
+              </option>
               <option value="all">Todo el catálogo</option>
             </select>
           </div>
           {filterType !== 'all' && (
             <div>
               <label htmlFor="mass-value" className="mb-1.5 block text-sm font-semibold">
-                {filterType === 'category' ? 'Rubro' : 'Marca'}
+                {filterType === 'category' ? 'Rubro' : filterType === 'brand' ? 'Marca' : 'Proveedor'}
               </label>
               <select id="mass-value" value={filterValue} onChange={(e) => setFilterValue(e.target.value)} className={field}>
-                {(filterType === 'category' ? CATEGORIES.map((c) => ({ v: c.id, l: c.label })) : brands.map((b) => ({ v: b, l: b }))).map(
+                {(filterType === 'category'
+                  ? CATEGORIES.map((c) => ({ v: c.id, l: c.label }))
+                  : (filterType === 'brand' ? brands : supplierNames).map((b) => ({ v: b, l: b }))
+                ).map(
                   (o) => (
                     <option key={o.v} value={o.v}>
                       {o.l}
@@ -493,7 +500,7 @@ function PricesTab({ products }: { products: Product[] }) {
 // ---------------- Productos ----------------
 
 function ProductsTab({ products }: { products: Product[] }) {
-  const { toggleProductActive, categories } = useAdmin();
+  const { toggleProductActive, categories, suppliers } = useAdmin();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   // null = cerrado; { product: null } = nuevo; { product } = editar
@@ -502,7 +509,7 @@ function ProductsTab({ products }: { products: Product[] }) {
   const list = products.filter((p) => {
     if (category !== 'all' && p.category !== category) return false;
     const q = normalizeText(search);
-    return !q || normalizeText(`${p.name} ${p.brand} ${p.sku}`).includes(q);
+    return !q || normalizeText(`${p.name} ${p.brand} ${p.sku} ${suppliers[p.id] ?? ''}`).includes(q);
   });
   const rubro = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
 
@@ -521,7 +528,7 @@ function ProductsTab({ products }: { products: Product[] }) {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Nombre, marca o código…"
+              placeholder="Nombre, marca, proveedor o código…"
               className={field}
             />
           </div>
@@ -569,6 +576,7 @@ function ProductsTab({ products }: { products: Product[] }) {
                   <span className="block text-xs text-[var(--ink-muted)]">
                     {rubro(p.category)} · {p.brand}
                   </span>
+                  {suppliers[p.id] && <span className="block text-xs text-[var(--ink-muted)]">Proveedor: {suppliers[p.id]}</span>}
                   <span className="mt-1 block text-sm font-semibold tabular-nums">
                     {lines && lines.length > 1 ? `Desde ${formatPrice(Math.min(...lines.map((v) => v.price)))}` : formatPrice(p.price)}
                   </span>

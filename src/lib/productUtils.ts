@@ -5,7 +5,7 @@ import type { Product, ProductCategory, ProductVariant } from './types';
  * para que las puedan usar tanto el servidor como el navegador.
  */
 
-export type MassFilter = 'all' | 'category' | 'brand';
+export type MassFilter = 'all' | 'category' | 'brand' | 'supplier';
 
 export interface CsvProductRow {
   sku?: string;
@@ -40,10 +40,15 @@ export function priceRange(product: Product): { min: number; max: number } {
   return { min: Math.min(...prices), max: Math.max(...prices) };
 }
 
-export function matchesMassFilter(product: Product, filterType: MassFilter, filterValue: string) {
+/** Mismo nombre de proveedor o marca aunque cambien mayúsculas o espacios. */
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** `suppliers` (id -> proveedor) solo hace falta para filtrar por proveedor: lo pasa el panel. */
+export function matchesMassFilter(product: Product, filterType: MassFilter, filterValue: string, suppliers: Record<string, string> = {}) {
   if (filterType === 'all') return true;
   if (filterType === 'category') return product.category === filterValue;
-  return product.brand.toLowerCase() === filterValue.toLowerCase();
+  if (filterType === 'supplier') return !!suppliers[product.id] && sameName(suppliers[product.id], filterValue);
+  return sameName(product.brand, filterValue);
 }
 
 /** Mismo cálculo para la vista previa y para el aumento real. */

@@ -176,11 +176,12 @@ type Draft = {
   widthCm: string;
   heightCm: string;
   notes: FragranceNotes;
+  supplier: string;
 };
 
 const newKey = () => Math.random().toString(36).slice(2, 9);
 
-function toDraft(p: Product | null, defaultCategory: string): Draft {
+function toDraft(p: Product | null, defaultCategory: string, supplier = ''): Draft {
   if (!p) {
     return {
       name: '', category: defaultCategory, brand: '', shortDescription: '', description: '', price: '', originalPrice: '', stock: '1',
@@ -188,6 +189,7 @@ function toDraft(p: Product | null, defaultCategory: string): Draft {
       variants: [{ key: newKey(), name: '', price: '', stock: '' }],
       weightG: '', lengthCm: '', widthCm: '', heightCm: '',
       notes: { top: '', heart: '', base: '' },
+      supplier: '',
     };
   }
   const specs = p.specifications ?? {};
@@ -214,11 +216,12 @@ function toDraft(p: Product | null, defaultCategory: string): Draft {
     widthCm: p.widthCm ? String(p.widthCm) : '',
     heightCm: p.heightCm ? String(p.heightCm) : '',
     notes: { top: specs['Notas de salida'] ?? '', heart: specs['Notas de corazón'] ?? '', base: specs['Notas de fondo'] ?? '' },
+    supplier,
   };
 }
 
 export function ProductEditor({ product, open, onClose }: { product: Product | null; open: boolean; onClose: () => void }) {
-  const { categories, saveProductFull, deleteProduct, discardImages } = useAdmin();
+  const { categories, suppliers, supplierNames, saveProductFull, deleteProduct, discardImages } = useAdmin();
   // Fotos subidas en esta ficha: si se cancela, o se quitan antes de guardar, se borran del almacenamiento.
   const uploaded = useRef<string[]>([]);
   const close = () => {
@@ -227,7 +230,7 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
     onClose();
   };
   const ids = useId();
-  const [draft, setDraft] = useState<Draft>(() => toDraft(product, categories[0]?.id ?? ''));
+  const [draft, setDraft] = useState<Draft>(() => toDraft(product, categories[0]?.id ?? '', product ? suppliers[product.id] : ''));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const noun = categories.find((c) => c.id === draft.category)?.variantNoun ?? 'opción';
@@ -274,6 +277,7 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
       ...pack,
       variants,
       notes: isFragranceCategory(draft.category) ? draft.notes : undefined,
+      supplier: draft.supplier,
     });
     setSaving(false);
     if (!res.ok) return setError(res.error);
@@ -337,6 +341,31 @@ export function ProductEditor({ product, open, onClose }: { product: Product | n
             </select>
           </div>
           {input('brand', 'Marca', { maxLength: 80, placeholder: 'Ej.: Kevin' })}
+        </div>
+
+        <div>
+          <label htmlFor={`${ids}-supplier`} className="mb-1 block text-sm font-semibold">
+            Proveedor (opcional)
+          </label>
+          <p className="mb-1 text-xs text-[var(--ink-muted)]">
+            Solo lo ves vos en el panel: no aparece en la tienda. Sirve para aumentar precios por proveedor.
+          </p>
+          <input
+            id={`${ids}-supplier`}
+            name="supplier"
+            autoComplete="off"
+            list={`${ids}-suppliers`}
+            maxLength={80}
+            value={draft.supplier}
+            onChange={(e) => set('supplier', e.target.value)}
+            placeholder="Elegí uno de la lista o escribí uno nuevo"
+            className={field}
+          />
+          <datalist id={`${ids}-suppliers`}>
+            {supplierNames.map((s) => (
+              <option key={s} value={s} />
+            ))}
+          </datalist>
         </div>
 
         <fieldset className="space-y-3 rounded-md border border-[var(--amancay-border)] p-4">

@@ -43,6 +43,10 @@ type AdminData = {
   withdrawals: Withdrawal[];
   /** Todos los rubros (también los ocultos), en orden. */
   categories: CategoryInfo[];
+  /** Proveedor de cada producto (id -> proveedor). Solo existe en el panel. */
+  suppliers: Record<string, string>;
+  /** Proveedores distintos, ordenados (para los desplegables). */
+  supplierNames: string[];
   /** Se mantiene por compatibilidad con los componentes: los datos ya vienen del servidor. */
   isHydrated: true;
   /** true mientras se refresca después de guardar. */
@@ -74,12 +78,14 @@ export function AdminDataProvider({
   orders,
   withdrawals,
   categories,
+  suppliers,
   children,
 }: {
   products: Product[];
   orders: Order[];
   withdrawals: Withdrawal[];
   categories: CategoryInfo[];
+  suppliers: Record<string, string>;
   children: React.ReactNode;
 }) {
   const router = useRouter();
@@ -101,12 +107,24 @@ export function AdminDataProvider({
     [router]
   );
 
+  // Un nombre por proveedor aunque se haya escrito con otras mayúsculas o espacios.
+  const supplierNames = useMemo(() => {
+    const byKey = new Map<string, string>();
+    for (const name of Object.values(suppliers)) {
+      const key = name.trim().toLowerCase();
+      if (key && !byKey.has(key)) byKey.set(key, name.trim());
+    }
+    return [...byKey.values()].sort((a, b) => a.localeCompare(b, 'es'));
+  }, [suppliers]);
+
   const value = useMemo<AdminData>(
     () => ({
       products,
       orders,
       withdrawals,
       categories,
+      suppliers,
+      supplierNames,
       isHydrated: true,
       isRefreshing,
       saveProduct: run(saveProductAction),
@@ -134,7 +152,7 @@ export function AdminDataProvider({
       moveCategory: run(moveCategoryAction),
       deleteCategory: run(deleteCategoryAction),
     }),
-    [products, orders, withdrawals, categories, isRefreshing, run]
+    [products, orders, withdrawals, categories, suppliers, supplierNames, isRefreshing, run]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

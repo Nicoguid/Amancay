@@ -107,6 +107,8 @@ export type ProductInput = {
   variants: { id?: string; name: string; price: number; stock: number }[];
   /** Pirámide olfativa (solo fragancias, desodorantes y combos). Vacío = no se muestra esa nota. */
   notes?: FragranceNotes;
+  /** Proveedor: dato interno del panel, nunca se muestra en la tienda. */
+  supplier?: string;
 };
 
 /**
@@ -178,6 +180,7 @@ export async function saveProductFullAction(id: string | null, input: ProductInp
       length_cm: input.lengthCm ?? null,
       width_cm: input.widthCm ?? null,
       height_cm: input.heightCm ?? null,
+      supplier: text(input.supplier, 80).replace(/\s+/g, ' ') || null,
     };
 
     // Las notas solo se tocan en los rubros con pirámide olfativa.

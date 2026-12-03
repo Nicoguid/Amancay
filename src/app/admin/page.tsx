@@ -7,6 +7,7 @@ import { AdminPanel } from './AdminPanel';
 import { AdminDataProvider } from './AdminDataContext';
 import { SESSION_COOKIE, isValidSessionToken } from '@/lib/adminSession';
 import { getAllCategories, getCatalog } from '@/lib/server/catalog';
+import { getSuppliers } from '@/lib/server/suppliers';
 import { db, dbConfigured } from '@/lib/server/supabase';
 import { toOrder, type OrderWithItems } from '@/lib/server/orders';
 import { INITIAL_ORDERS } from '@/lib/mockData';
@@ -53,9 +54,15 @@ async function SessionGate() {
   await connection(); // la verificación compara con la hora actual: siempre en el momento del pedido
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!isValidSessionToken(token)) redirect('/admin/ingresar');
-  const [products, orders, withdrawals, categories] = await Promise.all([getCatalog(), loadOrders(), loadWithdrawals(), getAllCategories()]);
+  const [products, orders, withdrawals, categories, suppliers] = await Promise.all([
+    getCatalog(),
+    loadOrders(),
+    loadWithdrawals(),
+    getAllCategories(),
+    getSuppliers(),
+  ]);
   return (
-    <AdminDataProvider products={products} orders={orders} withdrawals={withdrawals} categories={categories}>
+    <AdminDataProvider products={products} orders={orders} withdrawals={withdrawals} categories={categories} suppliers={suppliers}>
       <AdminPanel />
     </AdminDataProvider>
   );

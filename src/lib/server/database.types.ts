@@ -59,6 +59,8 @@ type ProductRow = {
   length_cm: number | null;
   width_cm: number | null;
   height_cm: number | null;
+  /** Uso interno del panel: no se copia al catálogo de la tienda. */
+  supplier: string | null;
 };
 
 type VariantRow = {

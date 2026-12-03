@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { updateTag } from 'next/cache';
 import type { OrderStatus, Product, ProductCategory } from '@/lib/types';
 import { MAX_PRICE } from '@/lib/csv';
+import { getSuppliers } from '@/lib/server/suppliers';
 import { applyPercentage, matchesMassFilter, type CsvProductRow, type MassFilter } from '@/lib/productUtils';
 import { safeImageUrl, slugify } from '@/lib/storeConfig';
 import { fail, guard, ok, type ActionResult } from '@/lib/server/adminGuard';
@@ -152,17 +153,18 @@ async function writePrices(list: Product[] | PriceSnapshot[]) {
   }
 }
 
-/** Aumento por rubro o marca. Devuelve los precios anteriores para poder deshacer. */
+/** Aumento por rubro, marca o proveedor. Devuelve los precios anteriores para poder deshacer. */
 export async function massIncreaseAction(
   filterType: MassFilter,
   filterValue: string,
   percentage: number
 ): Promise<ActionResult<{ affectedCount: number; previous: PriceSnapshot[] }>> {
   return guard(async () => {
-    if (!['all', 'category', 'brand'].includes(filterType)) return fail('Filtro no válido.');
+    if (!['all', 'category', 'brand', 'supplier'].includes(filterType)) return fail('Filtro no válido.');
     if (!(typeof percentage === 'number' && percentage !== 0 && percentage > -90 && percentage < 500)) return fail('Porcentaje no válido.');
     const catalog = await freshCatalog();
-    const affected = catalog.filter((p) => matchesMassFilter(p, filterType, String(filterValue ?? '')));
+    const suppliers = filterType === 'supplier' ? await getSuppliers() : {};
+    const affected = catalog.filter((p) => matchesMassFilter(p, filterType, String(filterValue ?? ''), suppliers));
     await writePrices(affected.map((p) => applyPercentage(p, percentage)));
     updateTag(CATALOG_TAG);
     return ok({ affectedCount: affected.length, previous: affected.map(snapshot) });
