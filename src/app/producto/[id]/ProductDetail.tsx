@@ -329,7 +329,7 @@ function ProductView({ product, products }: { product: Product; products: Produc
               )}
               <p className="flex flex-wrap items-center gap-x-2 text-[15px] text-[var(--ink-muted)]">
                 <CreditCard className="h-4 w-4 text-[var(--ink-gold)]" aria-hidden="true" />
-                <span>Mismo precio con cualquier medio de pago</span>
+                <span>Transferencia, Mercado Pago o en el local</span>
                 <button type="button" onClick={() => setIsFinancingOpen(true)} aria-haspopup="dialog" className="link-brass min-h-9">
                   Ver medios de pago
                 </button>
@@ -598,7 +598,9 @@ function ProductView({ product, products }: { product: Product; products: Produc
           </li>
           <li className="rounded-btn bg-[var(--bg-subtle)] p-4">
             <p className="font-semibold">Mercado Pago</p>
-            <p className="text-sm text-[var(--ink-muted)]">Tarjetas en 1 pago o con las cuotas que ofrezca tu banco.</p>
+            <p className="text-sm text-[var(--ink-muted)]">
+              Tarjetas o dinero en cuenta. Tiene un recargo que cubre la comisión de Mercado Pago; lo ves antes de pagar.
+            </p>
           </li>
           <li className="rounded-btn bg-[var(--bg-subtle)] p-4">
             <p className="font-semibold">En el local</p>

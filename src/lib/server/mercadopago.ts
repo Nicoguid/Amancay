@@ -58,6 +58,15 @@ export async function createCheckout(order: DbOrder, items: DbOrderItem[]): Prom
       unit_price: money(order.shipping_cost),
     });
   }
+  // Recargo que cubre la comisión de Mercado Pago (lo calcula create_order).
+  if (Number(order.payment_surcharge) > 0) {
+    mpItems.push({
+      external_code: 'RECARGO',
+      title: 'Recargo por pagar con Mercado Pago',
+      quantity: 1,
+      unit_price: money(order.payment_surcharge),
+    });
+  }
 
   const response = await client().create({
     body: {

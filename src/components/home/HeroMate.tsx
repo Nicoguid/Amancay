@@ -131,7 +131,7 @@ export function HeroMate() {
             <span className="text-left">
               <span className="block text-[14px] font-semibold">Precios a la vista</span>
               <span className="block text-[13px] text-[var(--ink-muted)]">
-                Mismo precio con cualquier medio de pago
+                Transferencia, Mercado Pago o en el local
               </span>
             </span>
           </div>

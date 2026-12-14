@@ -368,7 +368,7 @@ export function CartContent() {
               <div className="mt-5 flex items-end justify-between gap-4 border-t border-[var(--amancay-border)] pt-4">
                 <div>
                   <p className="font-display text-xl">Total</p>
-                  <p className="text-[13px] text-[var(--ink-muted)]">Mismo precio con cualquier medio de pago</p>
+                  <p className="text-[13px] text-[var(--ink-muted)]">Con Mercado Pago se suma un recargo; lo ves antes de pagar</p>
                 </div>
                 <p key={total} className="swap-in font-display text-[40px] leading-none tabular-nums tracking-[-0.02em]">
                   {formatPrice(total)}

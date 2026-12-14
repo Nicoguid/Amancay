@@ -216,9 +216,9 @@ export function ProfileContent() {
                       <p className="mt-0.5 text-sm text-[var(--ink-muted)]">También efectivo o tarjeta.</p>
                     </li>
                     <li className="rounded-btn bg-white/80 p-4 sm:col-span-2">
-                      <p className="font-semibold">Mismo precio con cualquier medio de pago</p>
+                      <p className="font-semibold">Recargo con Mercado Pago</p>
                       <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
-                        Sin recargos ni descuentos por medio de pago.
+                        Pagando con Mercado Pago se suma un recargo que cubre su comisión. Lo ves antes de pagar.
                       </p>
                     </li>
                   </ul>

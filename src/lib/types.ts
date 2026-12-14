@@ -85,6 +85,8 @@ export interface Order {
   shippingMethod: ShippingMethod;
   shippingCost: number;
   paymentMethod: PaymentMethod;
+  /** Recargo por pagar con Mercado Pago (ya incluido en `total`). 0 si no hay. */
+  paymentSurcharge?: number;
   total: number;
   status: OrderStatus;
   paymentStatus?: PaymentStatus;

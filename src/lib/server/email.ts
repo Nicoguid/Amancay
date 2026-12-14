@@ -1,6 +1,6 @@
 import 'server-only';
 import type { Order } from '@/lib/types';
-import { PAYMENT_LABELS, SHIPPING_LABELS, STORE, formatPrice } from '@/lib/storeConfig';
+import { PAYMENT_LABELS, SHIPPING_LABELS, STORE, formatPrice, MP_SURCHARGE_LABEL } from '@/lib/storeConfig';
 
 /*
  * Emails con Resend (https://resend.com), por su API REST: sin dependencias extra.
@@ -77,6 +77,7 @@ function itemsTable(order: Order): string {
         : formatPrice(order.shippingCost);
   return `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows}
 <tr><td style="padding:4px 0;border-top:1px solid #eee">${esc(order.shippingService ?? SHIPPING_LABELS[order.shippingMethod])}</td><td style="padding:4px 0;border-top:1px solid #eee;text-align:right">${shipping}</td></tr>
+${order.paymentSurcharge ? `<tr><td style="padding:4px 0">${esc(MP_SURCHARGE_LABEL)}</td><td style="padding:4px 0;text-align:right">${formatPrice(order.paymentSurcharge)}</td></tr>` : ''}
 <tr><td style="padding:6px 0;font-weight:bold">Total</td><td style="padding:6px 0;text-align:right;font-weight:bold">${formatPrice(order.total)}</td></tr></table>`;
 }
 

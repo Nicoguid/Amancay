@@ -43,7 +43,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     slug: 'terminos',
     title: 'Términos y condiciones',
     description: 'Condiciones de compra en la tienda online de Perfumería Amancay: precios, pagos, envíos, retiro y derecho de arrepentimiento.',
-    version: '2026-12-03',
+    version: '2026-12-14',
     sections: [
       {
         heading: 'Quién vende',
@@ -56,7 +56,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         heading: 'Productos, precios y stock',
         paragraphs: [
           'Los precios están en pesos argentinos y son finales: incluyen los impuestos. El precio sin impuestos nacionales se informa aparte, en letra más chica, como pide la Resolución 4/2025 de la Secretaría de Industria y Comercio.',
-          'El precio es el mismo para todos los medios de pago.',
+          'Los precios publicados valen para transferencia y para el pago en el local. Si pagás con Mercado Pago se suma un recargo que cubre la comisión que cobra Mercado Pago; se muestra en el resumen antes de pagar y en el detalle del pedido.',
           'El stock se actualiza a mano desde el local. Si al preparar tu pedido falta un producto, te avisamos antes de cobrar y elegís si lo cambiás por otro o te devolvemos el dinero.',
         ],
       },
@@ -68,7 +68,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       },
       {
         heading: 'Medios de pago',
-        list: ['Transferencia bancaria.', 'Mercado Pago.', 'Efectivo o tarjeta en el local (posnet), solo para pedidos con retiro.'],
+        list: ['Transferencia bancaria.', 'Mercado Pago, con el recargo que cubre su comisión.', 'Efectivo o tarjeta en el local (posnet), solo para pedidos con retiro.'],
       },
       {
         heading: 'Retiro y envíos',

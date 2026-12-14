@@ -25,6 +25,8 @@ type OrderRow = {
   payment_status: string;
   postal_code: string | null;
   shipping_cost: number;
+  /** Recargo por pagar con Mercado Pago (ya incluido en total). */
+  payment_surcharge: number;
   shipping_method: string;
   status: string;
   subtotal: number;
@@ -221,6 +223,7 @@ export type Database = {
           p_expires_in?: string;
           p_items: Json;
           p_payment_method: string;
+          p_payment_surcharge_rate?: number;
           p_shipping_cost: number;
           p_shipping_method: string;
         };

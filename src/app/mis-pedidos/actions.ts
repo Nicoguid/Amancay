@@ -18,6 +18,7 @@ type PublicOrderJson = {
   shipping_method: string;
   shipping_cost: number;
   subtotal: number;
+  payment_surcharge?: number;
   total: number;
   customer_name: string;
   items: { product_name: string; variant_name: string | null; product_image: string | null; quantity: number; unit_price: number; total_price: number }[];
@@ -54,6 +55,7 @@ function toOrder(json: PublicOrderJson): Order {
     shippingMethod: json.shipping_method as ShippingMethod,
     shippingCost: Number(json.shipping_cost),
     paymentMethod: json.payment_method as PaymentMethod,
+    paymentSurcharge: Number(json.payment_surcharge ?? 0),
     total: Number(json.total),
     status: json.status as OrderStatus,
     paymentStatus: json.payment_status as PaymentStatus,

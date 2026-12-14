@@ -776,7 +776,12 @@ function OrdersTable() {
                     </button>
                   )}
                 </td>
-                <td className="px-4 py-3 text-right font-semibold tabular-nums">{formatPrice(o.total)}</td>
+                <td className="px-4 py-3 text-right font-semibold tabular-nums">
+                  {formatPrice(o.total)}
+                  {!!o.paymentSurcharge && (
+                    <span className="block text-xs font-normal text-[var(--ink-muted)]">incluye {formatPrice(o.paymentSurcharge)} de recargo MP</span>
+                  )}
+                </td>
                 <td className="px-4 py-3">
                   <label htmlFor={`status-${o.id}`} className="sr-only">
                     Estado del pedido {o.orderNumber}

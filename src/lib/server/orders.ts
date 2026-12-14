@@ -52,6 +52,7 @@ export function toOrder(row: OrderWithItems): Order {
     shippingMethod: row.shipping_method as ShippingMethod,
     shippingCost: Number(row.shipping_cost),
     paymentMethod: row.payment_method as PaymentMethod,
+    paymentSurcharge: Number(row.payment_surcharge ?? 0),
     total: Number(row.total),
     status: row.status as OrderStatus,
     paymentStatus: row.payment_status as PaymentStatus,

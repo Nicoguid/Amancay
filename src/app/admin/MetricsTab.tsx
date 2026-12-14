@@ -81,11 +81,12 @@ function totals(all: Order[]): Totals {
   const t: Totals = { sales: 0, orders: orders.length, paidOrders: 0, units: 0, pending: 0, pendingCount: 0, shipping: 0 };
   for (const o of orders) {
     if (o.status === 'pendiente') {
-      t.pending += o.total;
+      t.pending += o.total - (o.paymentSurcharge ?? 0);
       t.pendingCount += 1;
       continue;
     }
-    t.sales += o.total;
+    // El recargo de Mercado Pago se lo lleva Mercado Pago: no es venta del local.
+    t.sales += o.total - (o.paymentSurcharge ?? 0);
     t.paidOrders += 1;
     t.shipping += o.shippingCost;
     t.units += o.items.reduce((n, i) => n + i.quantity, 0);

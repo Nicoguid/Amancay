@@ -69,6 +69,22 @@ export function netPrice(finalPrice: number): number {
  *   MiCorreo no esté configurado, y se muestran como "estimado".
  */
 export const MOTO_PRICE_LABEL = 'A confirmar con el vendedor';
+
+/**
+ * Recargo por pagar con Mercado Pago: cubre su comisión para que al local le quede el precio entero.
+ * Comisión de Checkout Pro con la plata al instante: 6,29% + IVA (21%) = 7,61%.
+ * Si cambia la comisión o el plazo de cobro en Mercado Pago, se cambia solo este número.
+ * El importe que vale es el que calcula la base al crear el pedido (create_order); esta función
+ * es la misma cuenta para mostrarlo antes en el checkout.
+ */
+export const MP_FEE_RATE = 0.0761;
+export const MP_SURCHARGE_LABEL = 'Recargo Mercado Pago';
+
+/** total = base / (1 - comisión), redondeado para arriba al peso. Devuelve solo el recargo. */
+export function mpSurcharge(base: number): number {
+  if (base <= 0) return 0;
+  return Math.ceil(base / (1 - MP_FEE_RATE) - 1e-9) - base;
+}
 export const CORREO_PRICE_LABEL = 'Según tu código postal';
 export const CORREO_FALLBACK = { gba: 5800, interior: 7900 } as const;
 

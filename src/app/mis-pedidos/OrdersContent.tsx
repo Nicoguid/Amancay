@@ -6,7 +6,7 @@ import { Check, Copy, Info, Map as MapIcon, MapPin, MessageCircle, Package, Sear
 import type { Order, OrderStatus } from '@/lib/types';
 import { useStore } from '@/context/StoreContext';
 import { ProductImage } from '@/components/ProductImage';
-import { PAYMENT_LABELS, SHIPPING_LABELS, STORE, formatPrice, whatsappUrl, waText } from '@/lib/storeConfig';
+import { PAYMENT_LABELS, SHIPPING_LABELS, STORE, formatPrice, whatsappUrl, waText, MP_SURCHARGE_LABEL } from '@/lib/storeConfig';
 import { findMyOrder, getMyOrders } from './actions';
 
 /*
@@ -506,6 +506,12 @@ function OrderCard({ order }: { order: Order }) {
                 <dt>{SHIPPING_LABELS[order.shippingMethod]}</dt>
                 <dd className="tabular-nums">{order.shippingCost === 0 ? 'Sin costo' : formatPrice(order.shippingCost)}</dd>
               </div>
+              {!!order.paymentSurcharge && (
+                <div className="flex justify-between text-[var(--ink-muted)]">
+                  <dt>{MP_SURCHARGE_LABEL}</dt>
+                  <dd className="tabular-nums">{formatPrice(order.paymentSurcharge)}</dd>
+                </div>
+              )}
               <div className="flex justify-between text-[var(--ink-muted)]">
                 <dt>Pago</dt>
                 <dd>{PAYMENT_LABELS[order.paymentMethod]}</dd>

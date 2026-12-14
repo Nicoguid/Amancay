@@ -7,7 +7,7 @@ import { ShoppingBag, ArrowLeft, Copy, MessageCircle, Store, Truck, Bike, Info, 
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from '@/components/ProductCard';
 import type { Order, PaymentMethod, ShippingMethod } from '@/lib/types';
-import { CORREO_PRICE_LABEL, MOTO_PRICE_LABEL, SHIPPING_LABELS, STORE, formatPrice, whatsappUrl, waText } from '@/lib/storeConfig';
+import { CORREO_PRICE_LABEL, MOTO_PRICE_LABEL, MP_SURCHARGE_LABEL, SHIPPING_LABELS, STORE, formatPrice, mpSurcharge, whatsappUrl, waText } from '@/lib/storeConfig';
 import { useShippingQuote } from '@/lib/useShippingQuote';
 import { recordConsent, track } from '@/lib/consent';
 import { placeOrder } from './actions';
@@ -160,7 +160,10 @@ export function CheckoutContent() {
 
   // null = todavía no se sabe (falta CP, cotizando o error)
   const shipping = shippingMethod === 'pickup' ? 0 : quote?.ok ? quote.cost : null;
-  const finalTotal = cartTotal + (shipping ?? 0);
+  const baseTotal = cartTotal + (shipping ?? 0);
+  // Mismo cálculo que hace la base al crear el pedido.
+  const surcharge = paymentMethod === 'mercadopago' ? mpSurcharge(baseTotal) : 0;
+  const finalTotal = baseTotal + surcharge;
   const shippingLabel =
     shippingMethod === 'pickup'
       ? 'Sin costo'
@@ -323,7 +326,11 @@ export function CheckoutContent() {
 
   const paymentOptions: { id: PaymentMethod; title: string; detail: string; disabled?: boolean }[] = [
     { id: 'transferencia', title: 'Transferencia', detail: 'Al confirmar te mostramos alias y CBU.' },
-    { id: 'mercadopago', title: 'Mercado Pago', detail: 'Tarjetas de crédito, débito o dinero en cuenta.' },
+    {
+      id: 'mercadopago',
+      title: 'Mercado Pago',
+      detail: `Tarjetas, dinero en cuenta o transferencia desde Mercado Pago. Tiene un recargo de ${formatPrice(mpSurcharge(baseTotal))} que cubre la comisión de Mercado Pago.`,
+    },
     {
       id: 'mostrador',
       title: 'Efectivo o tarjeta al retirar',
@@ -379,6 +386,12 @@ export function CheckoutContent() {
                   <dt>{SHIPPING_LABELS[shippingMethod]}</dt>
                   <dd className="tabular-nums">{shippingLabel}</dd>
                 </div>
+                {surcharge > 0 && (
+                  <div className="flex justify-between text-[var(--ink-muted)]">
+                    <dt>{MP_SURCHARGE_LABEL}</dt>
+                    <dd className="tabular-nums">{formatPrice(surcharge)}</dd>
+                  </div>
+                )}
                 <div className="flex items-baseline justify-between border-t border-[var(--amancay-border)] pt-3 font-semibold">
                   <dt>Total</dt>
                   <dd key={finalTotal} className="swap-in font-display text-[34px] leading-none tabular-nums tracking-[-0.02em]">{formatPrice(finalTotal)}</dd>

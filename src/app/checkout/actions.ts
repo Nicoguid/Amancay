@@ -7,6 +7,7 @@ import type { Order, PaymentMethod, ShippingMethod } from '@/lib/types';
 import { clampCheckout, validateCheckout, type CheckoutForm } from '@/lib/checkoutValidation';
 import { LEGAL_DOCS } from '@/lib/legal';
 import { MIN_FILL_MS } from '@/lib/formGuard';
+import { MP_FEE_RATE } from '@/lib/storeConfig';
 import { quoteShipping } from '@/lib/server/shipping';
 import { CATALOG_TAG } from '@/lib/server/catalog';
 import { db, dbConfigured, friendlyDbError } from '@/lib/server/supabase';
@@ -108,6 +109,8 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     p_payment_method: input.paymentMethod,
     p_consents: consents,
     p_expires_in: PAYMENT_HOLD[input.paymentMethod],
+    // Solo Mercado Pago lleva recargo (la base lo ignora para los otros medios).
+    p_payment_surcharge_rate: input.paymentMethod === 'mercadopago' ? MP_FEE_RATE : 0,
   });
 
   if (error || !created) {
