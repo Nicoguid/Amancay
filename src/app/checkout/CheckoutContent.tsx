@@ -329,7 +329,7 @@ export function CheckoutContent() {
     {
       id: 'mercadopago',
       title: 'Mercado Pago',
-      detail: `Tarjetas, dinero en cuenta o transferencia desde Mercado Pago. Tiene un recargo de ${formatPrice(mpSurcharge(baseTotal))} que cubre la comisión de Mercado Pago.`,
+      detail: `Tarjetas, dinero en cuenta o transferencia desde Mercado Pago. Tiene un recargo de ${formatPrice(mpSurcharge(baseTotal))}.`,
     },
     {
       id: 'mostrador',
