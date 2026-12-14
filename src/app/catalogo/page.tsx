@@ -4,7 +4,7 @@ import { CatalogContent } from './CatalogContent';
 
 export const metadata: Metadata = {
   title: 'Catálogo de perfumería, bazar y mates',
-  description: 'Mates, bombillas, perfumes, desodorantes y combos con precio y stock. Retiro en Av. Corrientes 3666 o envío.',
+  description: 'Mates, bombillas, perfumes, desodorantes y combos con precio a la vista. Retiro en Av. Corrientes 3666 o envío.',
 };
 
 export default function CatalogPage() {

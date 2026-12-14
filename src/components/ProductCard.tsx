@@ -78,7 +78,8 @@ export function ProductCard({
     timer.current = setTimeout(() => setStatus('idle'), 2500);
   };
 
-  const stockNote = outOfStock ? null : stock <= 0 ? 'Sin stock' : stock <= 5 ? `Quedan ${stock}` : 'Hay stock';
+  // Al cliente solo le mostramos si hay o no: nunca cuántas unidades quedan.
+  const stockNote = outOfStock ? null : stock <= 0 ? 'Sin stock' : 'Hay stock';
 
   return (
     <article className="card-rest card-lift group relative flex h-full flex-col overflow-hidden rounded-lg bg-white">
@@ -215,9 +216,9 @@ export function ProductCard({
           </a>
         </div>
         <p className="sr-only" role="status">
-          {status === 'added' ? `${product.name} agregado al carrito.` : status === 'no-stock' ? 'No hay más unidades disponibles.' : ''}
+          {status === 'added' ? `${product.name} agregado al carrito.` : status === 'no-stock' ? 'No podemos sumar más unidades de este producto.' : ''}
         </p>
-        {status === 'no-stock' && <p className="text-center text-sm text-[var(--amancay-wine)]">Ya tenés en el carrito todas las unidades disponibles.</p>}
+        {status === 'no-stock' && <p className="text-center text-sm text-[var(--amancay-wine)]">No podemos sumar más unidades de este producto. Si necesitás más, escribinos por WhatsApp.</p>}
       </div>
     </article>
   );

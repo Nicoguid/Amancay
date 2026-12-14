@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: '%s · Amancay',
   },
   description:
-    'Amancay, Av. Corrientes 3666 (Almagro, CABA). Mates, bombillas, perfumes, desodorantes y combos con precio y stock a la vista. Retiro en el local o envío.',
+    'Amancay, Av. Corrientes 3666 (Almagro, CABA). Mates, bombillas, perfumes, desodorantes y combos con precios a la vista. Retiro en el local o envío.',
   openGraph: {
     type: 'website',
     locale: 'es_AR',

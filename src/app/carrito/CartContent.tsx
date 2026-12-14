@@ -268,7 +268,6 @@ export function CartContent() {
                           </button>
                         </div>
                       </div>
-                      {item.quantity >= item.available && <p className="mt-2 text-sm text-[var(--amancay-wine)]">No hay más unidades disponibles.</p>}
                     </div>
                   </li>
                 ))}

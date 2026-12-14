@@ -130,8 +130,8 @@ function ProductView({ product, products }: { product: Product; products: Produc
   };
 
   const related = products.filter((p) => p.id !== product.id && p.active && p.category === product.category).slice(0, 4);
-  const stockMessage =
-    stock <= 0 ? 'Sin stock por ahora' : stock <= 5 ? `Quedan ${stock} ${stock === 1 ? 'unidad' : 'unidades'}` : 'Hay stock';
+  // Al cliente solo le mostramos si hay o no: nunca cuántas unidades quedan.
+  const stockMessage = stock <= 0 ? 'Sin stock por ahora' : 'Hay stock';
   const notes = fragranceNotes(product);
   const specs = Object.entries(product.specifications ?? {}).filter(([key]) => notes.length === 0 || !NOTE_KEYS.includes(key));
   const preCured = product.specifications?.['Terminación'] === 'Curado en horno';
@@ -418,7 +418,7 @@ function ProductView({ product, products }: { product: Product; products: Produc
                 </div>
               )}
               <p role="status" className="text-sm text-[var(--amancay-wine)] empty:hidden">
-                {addStatus === 'no-stock' ? 'Ya tenés en el carrito todas las unidades disponibles.' : ''}
+                {addStatus === 'no-stock' ? 'No podemos sumar más unidades de este producto. Si necesitás más, escribinos por WhatsApp.' : ''}
                 <span className="sr-only">{addStatus === 'added' ? `${product.name} agregado al carrito.` : ''}</span>
               </p>
               {addStatus === 'added' && (

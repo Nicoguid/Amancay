@@ -130,9 +130,6 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                     {item.quantity > 1 && <p className="text-sm text-[var(--ink-muted)]">{formatPrice(item.unitPrice)} c/u</p>}
                   </div>
                 </div>
-                {item.quantity >= item.available && (
-                  <p className="mt-2 text-sm text-[var(--amancay-wine)]">No hay más unidades disponibles.</p>
-                )}
               </div>
             </li>
           ))}

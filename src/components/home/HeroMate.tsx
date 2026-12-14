@@ -52,7 +52,7 @@ export function HeroMate() {
             className="enter mx-auto mt-5 max-w-[34rem] text-base leading-relaxed text-[var(--ink-muted)] sm:text-[17px] lg:mx-0"
             style={{ '--i': 2 } as CSSProperties}
           >
-            Precio y stock a la vista. Comprá online y retirá sin costo en {STORE.address}, a metros del subte B.
+            Precios a la vista. Comprá online y retirá sin costo en {STORE.address}, a metros del subte B.
           </p>
 
           <div
@@ -129,7 +129,7 @@ export function HeroMate() {
               <Tag className="h-5 w-5" />
             </span>
             <span className="text-left">
-              <span className="block text-[14px] font-semibold">Precio y stock a la vista</span>
+              <span className="block text-[14px] font-semibold">Precios a la vista</span>
               <span className="block text-[13px] text-[var(--ink-muted)]">
                 Mismo precio con cualquier medio de pago
               </span>

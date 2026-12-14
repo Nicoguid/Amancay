@@ -114,7 +114,7 @@ export function CatalogContent() {
           </h1>
           <p className="enter mt-3 flex max-w-2xl items-start gap-2 text-base leading-relaxed text-[var(--ink-muted)] sm:text-[17px]" style={{ '--i': 2 } as CSSProperties}>
             <Store className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-gold)]" aria-hidden="true" />
-            <span>Precio y stock a la vista. Retiro sin costo en {STORE.address} o envío a todo el país.</span>
+            <span>Precios a la vista. Retiro sin costo en {STORE.address} o envío a todo el país.</span>
           </p>
 
           <nav aria-label="Rubros" className="enter no-scrollbar -mx-4 mt-6 overflow-x-auto px-4 sm:mx-0 sm:px-0" style={{ '--i': 3, '--rise': '10px' } as CSSProperties}>
