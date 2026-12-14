@@ -599,7 +599,7 @@ function ProductView({ product, products }: { product: Product; products: Produc
           <li className="rounded-btn bg-[var(--bg-subtle)] p-4">
             <p className="font-semibold">Mercado Pago</p>
             <p className="text-sm text-[var(--ink-muted)]">
-              Tarjetas o dinero en cuenta. Tiene un recargo que cubre la comisión de Mercado Pago; lo ves antes de pagar.
+              Tarjetas o dinero en cuenta. Tiene un recargo; lo ves antes de pagar.
             </p>
           </li>
           <li className="rounded-btn bg-[var(--bg-subtle)] p-4">

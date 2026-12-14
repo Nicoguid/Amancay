@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: '¿Qué medios de pago aceptan?',
-    a: 'Mercado Pago y transferencia bancaria. Si retirás en el local, también efectivo o tarjeta. Con Mercado Pago se suma un recargo que cubre su comisión; lo ves antes de pagar.',
+    a: 'Mercado Pago y transferencia bancaria. Si retirás en el local, también efectivo o tarjeta. Con Mercado Pago se suma un recargo; lo ves antes de pagar.',
   },
   {
     q: '¿Puedo comprar por WhatsApp?',
